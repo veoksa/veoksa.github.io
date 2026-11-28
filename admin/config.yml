@@ -1,0 +1,71 @@
+backend:
+  name: github
+  repo: aslam19980/aslam19980.github.io
+  branch: main
+media_folder: images
+public_folder: images
+locale: ar
+collections:
+  - name: site
+    label: محتوى الموقع
+    files:
+      - name: main
+        label: الصفحة الرئيسية
+        file: data/site.json
+        format: json
+        fields:
+          - name: fontChoice
+            label: الخط
+            widget: select
+            default: cairo
+            options:
+              - { label: Cairo (مجاني), value: cairo }
+              - { label: ثمانية (Thmanyah) مع Vesterbro للحروف اللاتينية, value: thmanyah }
+              - { label: TRY Vesterbro, value: vesterbro }
+              - { label: GE SS Two, value: gess }
+          - { name: brand, label: الاسم, widget: string }
+          - { name: tagline, label: الوصف القصير, widget: string }
+          - { name: heroTitle, label: العنوان الرئيسي, widget: string }
+          - { name: heroText, label: النص تحت العنوان, widget: text }
+          - { name: cta, label: نص الزر, widget: string }
+          - { name: servicesTitle, label: عنوان الخدمات, widget: string }
+          - { name: servicesSub, label: وصف الخدمات, widget: text }
+          - name: categories
+            label: أقسام الخدمات
+            widget: list
+            fields:
+              - { name: title, label: اسم القسم, widget: string }
+              - { name: text, label: وصف القسم, widget: text }
+              - name: services
+                label: خدمات القسم
+                widget: list
+                fields:
+                  - { name: title, label: العنوان, widget: string }
+                  - { name: text, label: وصف (اختياري), widget: text, required: false }
+          - name: faqs
+            label: الأسئلة الشائعة
+            widget: list
+            fields:
+              - { name: q, label: السؤال, widget: string }
+              - { name: a, label: الجواب, widget: text }
+          - { name: homeIntroTitle, label: عنوان فقرة الرئيسية, widget: string }
+          - { name: homeIntroText, label: نص فقرة الرئيسية, widget: text }
+          - { name: worksTitle, label: عنوان صفحة الأعمال, widget: string }
+          - { name: worksSub, label: وصف صفحة الأعمال, widget: text }
+          - name: works
+            label: الأعمال
+            widget: list
+            fields:
+              - { name: category, label: القسم (نفس اسم القسم بالضبط), widget: string }
+              - { name: type, label: النوع (ريلز/غلاف/فيديو/تصميم), widget: string }
+              - { name: title, label: العنوان, widget: string }
+              - { name: note, label: وصف قصير, widget: string }
+              - { name: image, label: صورة العمل, widget: image, required: false }
+              - { name: video, label: فيديو (اختياري), widget: file, required: false }
+          - { name: contactTitle, label: عنوان صفحة التواصل, widget: string }
+          - { name: closingTitle, label: عنوان الختام, widget: string }
+          - { name: closingText, label: نص الختام, widget: text }
+          - { name: contactPhone, label: رقم الجوال بالصيغة الدولية بدون + (مثال 966509934635), widget: string }
+          - { name: contactTelegram, label: معرف تيليجرام بدون @, widget: string }
+          - { name: contactHandle, label: حساب فيسبوك, widget: string }
+          - { name: contactNote, label: ملاحظة التواصل, widget: string }
