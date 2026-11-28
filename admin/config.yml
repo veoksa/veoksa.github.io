@@ -65,6 +65,14 @@ collections:
           - { name: contactTitle, label: عنوان صفحة التواصل, widget: string }
           - { name: closingTitle, label: عنوان الختام, widget: string }
           - { name: closingText, label: نص الختام, widget: text }
+          - label: شرائح الصفحة الرئيسية (تتقلب تلقائياً)
+            name: slides
+            widget: list
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: النص, widget: text }
+              - { name: button, label: نص الزر, widget: string }
+              - { name: link, label: رابط الزر, widget: string }
           - { name: contactPhone, label: رقم الجوال بالصيغة الدولية بدون + (مثال 966509934635), widget: string }
           - { name: contactTelegram, label: معرف تيليجرام بدون @, widget: string }
           - { name: contactHandle, label: حساب فيسبوك, widget: string }
