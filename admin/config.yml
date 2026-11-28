@@ -24,8 +24,10 @@ collections:
               - { label: TRY Vesterbro, value: vesterbro }
               - { label: GE SS Two, value: gess }
           - { name: logo, label: الشعار (ارفع صورة), widget: image, required: false }
+          - { name: logoDark, label: الشعار للخلفيات الداكنة (نسخة فاتحة), widget: image, required: false }
+          - { name: logoOnly, label: إظهار الشعار فقط بدون اسم نصي بجانبه, widget: boolean, default: true, required: false }
           - { name: logoPosition, label: مكان الشعار والاسم, widget: select, default: right, options: [{ label: يمين, value: right }, { label: وسط, value: center }, { label: يسار, value: left }] }
-          - { name: template, label: القالب (تصميم الموقع كاملاً), widget: select, default: bold, options: [{ label: '⬛🟦 عصري: أسود وأزرق، هيدر عائم وتبويبات', value: bold }, { label: '🟦⬜ كلاسيك: أزرق داكن وأبيض، شريط أخبار وبطاقات', value: classic }, { label: '⬜🟦 أنيق: أبيض وسماوي، شعار في الوسط وقوائم', value: elegant }] }
+          - { name: template, label: القالب (تصميم الموقع كاملاً), widget: select, default: bold, options: [{ label: '⬛🟦 عصري: أسود وأزرق، هيدر عائم وتبويبات', value: bold }, { label: '🟦⬜ كلاسيك: أزرق داكن وأبيض، شريط أخبار وبطاقات', value: classic }, { label: '⬜🟦 أنيق: أبيض وسماوي، شعار في الوسط وقوائم', value: elegant }, { label: '🟦🟪 فيو VEO: ألوان الشعار، نيلي وأزرق وبنفسجي، قصّات مائلة', value: veo }] }
           - { name: useCustomColor, label: استخدم لوني الخاص بدل ألوان القالب, widget: boolean, default: false, required: false }
           - { name: customColor, label: اللون الرئيسي الخاص (يعمل مع أي قالب عند تفعيل الخيار أعلاه), widget: color, default: '#0e8f8a', required: false }
           - { name: brand, label: الاسم, widget: string }
