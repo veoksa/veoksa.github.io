@@ -62,6 +62,17 @@ collections:
             fields:
               - { name: q, label: السؤال, widget: string }
               - { name: a, label: الجواب, widget: text }
+          - { name: assistantOn, label: المساعد الذكي (زر اسألني)، شغّله أو أطفئه, widget: boolean, default: true, required: false }
+          - { name: assistantTitle, label: اسم المساعد, widget: string, required: false }
+          - { name: assistantWelcome, label: رسالة ترحيب المساعد, widget: text, required: false }
+          - name: assistantQA
+            label: أسئلة وأجوبة إضافية للمساعد (يجاوب منها قبل غيرها. اكتب معلومات حقيقية فقط)
+            widget: list
+            required: false
+            fields:
+              - { name: q, label: السؤال, widget: string }
+              - { name: a, label: الجواب, widget: text }
+              - { name: keywords, label: كلمات مفتاحية (اختياري، افصلها بمسافة), widget: string, required: false }
           - { name: homeIntroTitle, label: عنوان فقرة الرئيسية, widget: string }
           - { name: homeIntroText, label: نص فقرة الرئيسية, widget: text }
           - { name: worksTitle, label: عنوان صفحة الأعمال, widget: string }
