@@ -30,7 +30,7 @@ collections:
           - { name: defaultMode, label: الوضع الافتراضي (الزائر يقدر يغيّره بالزر), widget: select, default: auto, options: [{ label: حسب القالب, value: auto }, { label: نهاري (فاتح), value: light }, { label: ليلي (داكن), value: dark }] }
           - { name: showModeBtn, label: إظهار زر الوضع الليلي والنهاري في الهيدر, widget: boolean, default: true, required: false }
           - { name: logoPosition, label: مكان الشعار والاسم, widget: select, default: right, options: [{ label: يمين, value: right }, { label: وسط, value: center }, { label: يسار, value: left }] }
-          - { name: template, label: القالب (تصميم الموقع كاملاً), widget: select, default: bold, options: [{ label: '⬛🟦 عصري: أسود وأزرق، هيدر عائم وتبويبات', value: bold }, { label: '🟦⬜ كلاسيك: أزرق داكن وأبيض، شريط أخبار وبطاقات', value: classic }, { label: '⬜🟦 أنيق: أبيض وسماوي، شعار في الوسط وقوائم', value: elegant }, { label: '🟦🟪 فيو VEO: ألوان الشعار، نيلي وأزرق وبنفسجي، قصّات مائلة', value: veo }] }
+          - { name: template, label: القالب (تصميم الموقع كاملاً), widget: select, default: bold, options: [{ label: '⬛🟦 عصري: أسود وأزرق، هيدر عائم وتبويبات', value: bold }, { label: '🟦⬜ كلاسيك: أزرق داكن وأبيض، شريط أخبار وبطاقات', value: classic }, { label: '⬜🟦 أنيق: أبيض وسماوي، شعار في الوسط وقوائم', value: elegant }, { label: '🟦🟪 فيو VEO: ألوان الشعار، نيلي وأزرق وبنفسجي، قصّات مائلة', value: veo }, { label: '✨ بريميوم (الافتراضي الجديد): أبيض وألوان الشعار، بطاقات ناعمة', value: premium }] }
           - { name: useCustomColor, label: استخدم لوني الخاص بدل ألوان القالب, widget: boolean, default: false, required: false }
           - { name: customColor, label: اللون الرئيسي الخاص (يعمل مع أي قالب عند تفعيل الخيار أعلاه), widget: color, default: '#0e8f8a', required: false }
           - { name: brand, label: الاسم, widget: string }
@@ -56,7 +56,7 @@ collections:
                   - { name: points, label: نقاط الخدمة (كل نقطة سطر), widget: list, field: { name: item, label: النقطة, widget: string }, required: false }
                   - { name: price, label: 'السعر (مثال: ٢٠٠ ريال. اتركه فارغاً لإظهار السعر حسب الطلب)', widget: string, required: false }
           - name: faqs
-            label: الأسئلة الشائعة
+            label: الأسئلة الشائعة (⚠ أجوبة المدة والدفع والتعديلات عامة، عدّلها بمعلوماتك الحقيقية)
             widget: list
             fields:
               - { name: q, label: السؤال, widget: string }
@@ -132,6 +132,35 @@ collections:
             fields:
               - { name: value, label: الرقم, widget: string }
               - { name: label, label: نوع الخدمة المنجزة, widget: string }
+          - { name: logoFull, label: الشعار الرئيسي (الهيدر والفوتر) - مسار الصورة, widget: string, required: false }
+          - { name: pmChip, label: الشارة فوق عنوان الواجهة, widget: string, required: false }
+          - { name: pmHeroTitle, label: عنوان الواجهة الرئيسي (بريميوم), widget: string, required: false }
+          - { name: pmHeroText, label: وصف الواجهة (بريميوم), widget: text, required: false }
+          - { name: pmHeroBtn1, label: زر الواجهة الأول, widget: string, required: false }
+          - { name: pmHeroBtn2, label: زر الواجهة الثاني, widget: string, required: false }
+          - { name: navCta, label: زر الهيدر, widget: string, required: false }
+          - label: بطاقات لماذا VEO (4 بطاقات)
+            name: pmWhy
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: الوصف, widget: text, required: false }
+          - label: مراحل آلية العمل (5 خطوات)
+            name: pmSteps
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: الوصف, widget: text, required: false }
+          - { name: ctaTitle, label: عنوان نداء الإجراء (قبل الفوتر), widget: string, required: false }
+          - { name: ctaText, label: نص نداء الإجراء, widget: text, required: false }
+          - { name: ctaBtn, label: زر نداء الإجراء, widget: string, required: false }
+          - { name: footerAbout, label: نبذة الفوتر, widget: text, required: false }
+          - { name: privacyTitle, label: ⚠ سياسة الخصوصية - عنوان (مسودة تحتاج مراجعة), widget: string, required: false }
+          - { name: privacyText, label: ⚠ سياسة الخصوصية - النص (مسودة تحتاج مراجعتك قبل الاعتماد), widget: text, required: false }
+          - { name: termsTitle, label: ⚠ شروط الاستخدام - عنوان (مسودة تحتاج مراجعة), widget: string, required: false }
+          - { name: termsText, label: ⚠ شروط الاستخدام - النص (مسودة تحتاج مراجعتك قبل الاعتماد), widget: text, required: false }
           - { name: whyOn, label: إظهار قسم ليش VEO, widget: boolean, default: true, required: false }
           - { name: whyTitle, label: عنوان قسم ليش VEO, widget: string, required: false }
           - { name: whySub, label: وصف قسم ليش VEO, widget: string, required: false }
