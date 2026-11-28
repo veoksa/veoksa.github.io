@@ -699,3 +699,22 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 .path.swipe li::after{display:none!important}
 [data-theme=dark] .path.swipe li{background:var(--card,#141b33)}
 }
+
+@media(max-width:699px){
+.swipe{scroll-padding-inline:0!important;padding:6px 0 12px!important;margin-inline:0!important}
+.swipe>*,.catsec .swipe>*{flex:0 0 100%!important;max-width:100%!important;overflow-wrap:anywhere}
+.gal-g.swipe>.wk{flex:0 0 calc(50% - 6px)!important;max-width:calc(50% - 6px)!important}
+.catsec .swipe{margin-inline:0!important;padding-inline:0!important}
+}
+
+/* soft peek: edge fade + soft shadows */
+@media(max-width:699px){
+.swipe>*,.catsec .swipe>*{flex:0 0 80%!important;max-width:80%!important}
+.gal-g.swipe>.wk{flex:0 0 62%!important;max-width:62%!important}
+.swipe{padding:8px 0 20px!important}
+.swipe>*{box-shadow:0 10px 28px rgba(20,40,110,.13)!important}
+[data-theme=dark] .swipe>*{box-shadow:0 10px 28px rgba(0,0,0,.5)!important}
+.swipe.fl{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 42px);mask-image:linear-gradient(to right,transparent 0,#000 42px)}
+.swipe.fr{-webkit-mask-image:linear-gradient(to left,transparent 0,#000 42px);mask-image:linear-gradient(to left,transparent 0,#000 42px)}
+.swipe.fl.fr{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 42px,#000 calc(100% - 42px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 42px,#000 calc(100% - 42px),transparent 100%)}
+}
