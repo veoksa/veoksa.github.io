@@ -1,5 +1,5 @@
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const NAV = [['index.html','الرئيسية','index'],['about.html','من نحن','about'],['services.html','خدماتنا','services'],['works.html','أعمالنا','works'],['contact.html','تواصل','contact']];
+const NAV = [['index.html','الرئيسية','index'],['services.html','خدماتنا','services'],['works.html','أعمالنا','works'],['about.html','من نحن','about'],['contact.html','تواصل','contact']];
 const page = document.body.dataset.page;
 const FONTS = {
   cairo: "'Cairo','Tajawal',sans-serif",
@@ -11,6 +11,7 @@ const mix = (a, b, t) => { const h = (x) => [1, 3, 5].map((i) => parseInt(x.slic
 const TPL = {
   classic: { '--c1': '#0a1f44', '--c2': '#1d6fe0', '--accent': '#2b8cff', '--c3': '#eef4fc', '--ink': '#0f1b2e', '--mut': '#52607a', '--line': '#d6e1f2', '--hero-a': '#061a3a', '--hero-b': '#0d4bb0', '--hero-ink': '#ffffff', '--bg': '#ffffff', '--card': '#ffffff', '--btn-ink': '#ffffff' },
   elegant: { '--c1': '#0b1b2b', '--c2': '#0891b2', '--accent': '#06b6d4', '--c3': '#eef9fc', '--ink': '#0f1f2b', '--mut': '#4a6070', '--line': '#d5e8ef', '--hero-a': '#f7fcfe', '--hero-b': '#dcf1f8', '--hero-ink': '#0b1b2b', '--bg': '#ffffff', '--card': '#ffffff', '--btn-ink': '#031a22' },
+  veo: { '--c1': '#0b1b4d', '--c2': '#1f5bff', '--accent': '#1f6bff', '--c3': '#eef3ff', '--ink': '#101a3a', '--mut': '#55618a', '--line': '#dbe3fb', '--hero-a': '#07123a', '--hero-b': '#2a2fd0', '--hero-ink': '#ffffff', '--bg': '#f7f9ff', '--card': '#ffffff', '--btn-ink': '#ffffff' },
   bold: { '--c1': '#e6edf7', '--c2': '#3b82f6', '--accent': '#3b82f6', '--c3': '#12161d', '--ink': '#dfe6f0', '--mut': '#93a0b4', '--line': '#232b37', '--hero-a': '#07090d', '--hero-b': '#0b1f4a', '--hero-ink': '#ffffff', '--bg': '#0a0c10', '--card': '#11151c', '--btn-ink': '#ffffff' }
 };
 const lum = (h) => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
@@ -24,6 +25,7 @@ const applyTheme = (d) => {
     t['--c2'] = m;
     if (name === 'classic') Object.assign(t, { '--c1': mix(m, '#000000', 0.62), '--c3': mix(m, '#ffffff', 0.92), '--line': mix(m, '#ffffff', 0.82), '--hero-a': mix(m, '#000000', 0.62), '--hero-b': m });
     if (name === 'elegant') Object.assign(t, { '--accent': m, '--c1': mix(m, '#000000', 0.62), '--c3': mix(m, '#ffffff', 0.9), '--line': mix(m, '#ffffff', 0.78), '--hero-a': mix(m, '#ffffff', 0.9), '--hero-b': mix(m, '#ffffff', 0.74), '--bg': mix(m, '#ffffff', 0.97), '--hero-ink': mix(m, '#000000', 0.7) });
+    if (name === 'veo') Object.assign(t, { '--accent': m, '--hero-b': m });
     if (name === 'bold') Object.assign(t, { '--accent': m, '--hero-a': mix(m, '#000000', 0.82), '--hero-b': mix(m, '#000000', 0.55) });
     t['--btn-ink'] = name === 'classic' ? (lum(t['--accent']) > 0.55 ? t['--c1'] : '#ffffff') : (lum(m) > 0.55 ? '#14181d' : '#ffffff');
   }
@@ -66,7 +68,10 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const wa = ph ? `https://wa.me/${ph}` : 'https://www.facebook.com/aslam19980';
   const tg = String(d.contactTelegram || '').replace('@','');
   const lp = ['right','center','left'].includes(d.logoPosition) ? d.logoPosition : 'right';
-  const logoImg = d.logo ? `<img class="logo-img" src="${esc(d.logo)}" alt="${esc(d.brand)}">` : '';
+  const logoImg = d.logo ? `<img class="logo-img ll${d.logoDark ? ' has-d' : ''}" src="${esc(d.logo)}" alt="${esc(d.brand)}">` + (d.logoDark ? `<img class="logo-img ld" src="${esc(d.logoDark)}" alt="${esc(d.brand)}">` : '') : '';
+  const lonly = d.logo && d.logoOnly !== false;
+  const bTxt = lonly ? '' : `<span>${esc(d.brand)}</span>`;
+  const bTxtB = lonly ? '' : `<b>${esc(d.brand)}</b>`;
   const subOf = (id) => {
     if (id === 'services') return d.categories.map((c, ci) => ({ st: catStyle(c, ci), h: `services.html#cat-${ci + 1}`, t: c.title, kids: (c.services || []).map((x) => x.title) }));
     if (id === 'works') return d.categories.filter((c) => (d.works || []).some((w) => w.category === c.title)).map((c) => ({ st: catStyle(c, d.categories.indexOf(c)), h: `works.html#wcat-${d.categories.indexOf(c) + 1}`, t: c.title, kids: [] }));
@@ -82,12 +87,12 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const tkItems = (d.tickerItems || []).map((x) => (typeof x === 'string' ? x : x.text)).filter(Boolean);
   const tkIn = tkItems.map((t) => `<span>${esc(t)}</span>`).join('');
   const tk = d.tickerOn !== false && tkItems.length ? `<div class="ticker"><span class="tk-label">${esc(d.tickerLabel || 'جديد')}</span><div class="tk-track"><div class="tk-move">${tkIn}${tkIn}</div></div></div>` : '';
-  const head0 = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}<span>${esc(d.brand)}</span></a>
+  const head0 = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}${bTxt}</a>
     <nav class="links">${linksHtml}</nav>
     ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a><button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
-    <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}<span>${esc(d.brand)}</span></div><nav>${drawerLinks}</nav></aside>`;
+    <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}${bTxt}</div><nav>${drawerLinks}</nav></aside>`;
   const head = (tpl === 'classic' ? tk : '') + head0.replace('</header>', '</header>' + (tpl === 'classic' ? '' : tk));
-  const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer class="ft"><div class="wrap ft-in"><div class="ft-brand">${logoImg}<b>${esc(d.brand)}</b><span>${esc(d.tagline)}</span></div><nav class="ft-links">${linksHtml}</nav><div class="ft-soc">${socials(d, wa, tg)}</div></div><div class="ft-copy">© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
+  const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer class="ft"><div class="wrap ft-in"><div class="ft-brand">${logoImg}${bTxtB}<span>${esc(d.tagline)}</span></div><nav class="ft-links">${linksHtml}</nav><div class="ft-soc">${socials(d, wa, tg)}</div></div><div class="ft-copy">© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
   const orderBtn = (t) => `<a class="btn sm order" href="${ph ? 'https://wa.me/' + ph + '?text=' + encodeURIComponent(String(d.orderMsg || 'السلام عليكم، أرغب بطلب خدمة: {service}').replace('{service}', t)) : wa}" target="_blank" rel="noopener">${esc(d.orderBtnText || 'اطلب الخدمة الآن')}</a>`;
   const priceHtml = (s) => `<div class="price">${s.price ? `<small>${esc(d.priceLabel || 'يبدأ من')}</small> <b>${esc(s.price)}</b>` : `<small>${esc(d.priceNote || 'السعر حسب طلبك')}</small>`}</div>`;
   const svcCards = (c) => `<div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}${priceHtml(s)}${orderBtn(s.title)}</div>`).join('')}</div>`;
