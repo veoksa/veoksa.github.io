@@ -64,18 +64,28 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const tg = String(d.contactTelegram || '').replace('@','');
   const lp = ['right','center','left'].includes(d.logoPosition) ? d.logoPosition : 'right';
   const logoImg = d.logo ? `<img class="logo-img" src="${esc(d.logo)}" alt="${esc(d.brand)}">` : '';
+  const subOf = (id) => {
+    if (id === 'services') return d.categories.map((c, ci) => ({ h: `services.html#cat-${ci + 1}`, t: c.title, kids: (c.services || []).map((x) => x.title) }));
+    if (id === 'works') return d.categories.filter((c) => (d.works || []).some((w) => w.category === c.title)).map((c) => ({ h: `works.html#wcat-${d.categories.indexOf(c) + 1}`, t: c.title, kids: [] }));
+    return [];
+  };
+  const drawerLinks = NAV.map(([h, t, id]) => {
+    const subs = subOf(id);
+    if (!subs.length) return `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`;
+    return `<div class="dr-grp${id === page ? ' open' : ''}"><div class="dr-row"><a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a><button class="dr-chev" type="button" aria-label="القائمة الفرعية" aria-expanded="${id === page}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="dr-sub"><div class="dr-in">${subs.map((x) => `<a class="dr-cat" href="${x.h}">${esc(x.t)}</a>${x.kids.map((k) => `<a class="dr-svc" href="${x.h}">${esc(k)}</a>`).join('')}`).join('')}</div></div></div>`;
+  }).join('');
   const linksHtml = NAV.map(([h, t, id]) => `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`).join('');
   const head = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}<span>${esc(d.brand)}</span></a>
     <nav class="links">${linksHtml}</nav>
     ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a><button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
-    <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}<span>${esc(d.brand)}</span></div><nav>${linksHtml}</nav></aside>`;
+    <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}<span>${esc(d.brand)}</span></div><nav>${drawerLinks}</nav></aside>`;
   const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer>${socials(d, wa, tg)}<div>© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
   const services = d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>
     <div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('')}</div></div>`).join('');
   const catCards = `<div class="grid g3">${d.categories.map((c, ci) => `<a class="card catcard" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('')}</div>`;
   const cats = d.categories.map((c) => c.title);
   const workCard = (w) => `<article class="card work"><span class="tag">${esc(w.type)}</span>${w.video ? `<video controls playsinline preload="metadata" poster="${esc(w.image)}" src="${esc(w.video)}"></video>` : (w.image ? `<img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}">` : '')}<h3>${esc(w.title)}</h3><p>${esc(w.note)}</p></article>`;
-  const works = cats.filter((c) => d.works.some((w) => w.category === c)).map((c) => `<div class="catblock"><h3 class="cat-h">${esc(c)}</h3><div class="grid g3">${d.works.filter((w) => w.category === c).map(workCard).join('')}</div></div>`).join('');
+  const works = cats.filter((c) => d.works.some((w) => w.category === c)).map((c) => `<div class="catblock" id="wcat-${cats.indexOf(c) + 1}"><h3 class="cat-h">${esc(c)}</h3><div class="grid g3">${d.works.filter((w) => w.category === c).map(workCard).join('')}</div></div>`).join('');
   const faq = `<div class="faq">${d.faqs.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
   const sec = (cls, title, sub, body) => `<section class="sec ${cls}"><div class="wrap"><h2>${esc(title)}</h2>${sub ? `<p class="sub">${esc(sub)}</p>` : ''}${body}</div></section>`;
   let body = '';
@@ -94,5 +104,6 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   bg.addEventListener('click', () => setDr(false));
   dr.querySelector('.drawer-x').addEventListener('click', () => setDr(false));
   dr.querySelectorAll('nav a').forEach((x) => x.addEventListener('click', () => setDr(false)));
+  dr.querySelectorAll('.dr-chev').forEach((b) => b.addEventListener('click', () => { const g = b.closest('.dr-grp'); const o = g.classList.toggle('open'); b.setAttribute('aria-expanded', o); }));
   initSliders();
 });

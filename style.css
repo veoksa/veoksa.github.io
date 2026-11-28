@@ -166,3 +166,21 @@ html[data-theme] footer .soc a:hover{color:var(--accent)!important}
 footer{border-top:1px solid rgba(255,255,255,.1)}
 html[data-theme] footer .soc a{color:var(--accent)!important}
 html[data-theme] footer .soc a:hover{color:#fff!important}
+
+/* drawer dropdowns */
+.dr-grp{display:flex;flex-direction:column}
+.dr-row{display:flex;align-items:center;gap:4px}
+.dr-row>a{flex:1;padding:14px 12px;border-radius:12px;color:var(--c1);text-decoration:none;font-size:18px;font-weight:600}
+.dr-chev{width:42px;height:42px;border:0;border-radius:12px;background:transparent;color:var(--c2);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dr-chev svg{transition:transform .3s}
+.dr-grp.open .dr-chev svg{transform:rotate(180deg)}
+.dr-sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.dr-grp.open .dr-sub{grid-template-rows:1fr}
+.dr-in{overflow:hidden;min-height:0;margin-inline-start:14px;padding-inline-end:6px;border-inline-start:2px solid var(--line)}
+.drawer .dr-in a{display:block;padding:8px 14px;border-radius:10px;font-size:15px;font-weight:500;color:var(--mut);text-decoration:none}
+.drawer .dr-in a.dr-cat{font-weight:700;color:var(--c1);margin-top:6px;font-size:16px}
+.drawer .dr-in a.dr-svc{font-size:14px;padding:4px 14px 4px 14px;position:relative}
+.drawer .dr-in a.dr-svc::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-inline-end:8px;vertical-align:middle}
+.drawer .dr-in a:hover{color:var(--c2);background:var(--c3)}
+.drawer{overflow-y:auto}
+.catblock{scroll-margin-top:84px}
