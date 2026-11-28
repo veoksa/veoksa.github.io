@@ -164,3 +164,5 @@ footer .soc a svg{width:22px;height:22px}
 html[data-theme] footer .soc a{color:#fff!important}
 html[data-theme] footer .soc a:hover{color:var(--accent)!important}
 footer{border-top:1px solid rgba(255,255,255,.1)}
+html[data-theme] footer .soc a{color:var(--accent)!important}
+html[data-theme] footer .soc a:hover{color:#fff!important}
