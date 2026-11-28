@@ -143,6 +143,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   { const K = page.charAt(0).toUpperCase() + page.slice(1), tt = d['seo' + K + 'Title'], dd = d['seo' + K + 'Desc'];
     const setM = (sel, v) => { const e = document.querySelector(sel); if (e && v) e.setAttribute('content', v); };
     if (tt) { document.title = tt; setM('meta[property="og:title"]', tt); }
+    const kk = d['seo' + K + 'Keywords']; if (kk) setM('meta[name="keywords"]', kk);
     if (dd) { setM('meta[name="description"]', dd); setM('meta[property="og:description"]', dd); } }
   document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => { const nm = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('siteMode', nm); } catch (e) {} applyTheme(d); }));
   const dr = document.querySelector('.drawer'), bg = document.querySelector('.drawer-bg'), bb = document.querySelector('.burger');
