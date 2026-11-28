@@ -81,7 +81,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const wa = ph ? `https://wa.me/${ph}` : 'https://www.facebook.com/aslam19980';
   const tg = String(d.contactTelegram || '').replace('@','');
   const lp = ['right','center','left'].includes(d.logoPosition) ? d.logoPosition : 'right';
-  const logoImg = d.logo ? `<img class="logo-img ll${d.logoDark ? ' has-d' : ''}" src="${esc(d.logo)}" alt="${esc(d.brand)}">` + (d.logoDark ? `<img class="logo-img ld" src="${esc(d.logoDark)}" alt="${esc(d.brand)}">` : '') : '';
+  const logoImg = d.logo ? `<img width="108" height="36" class="logo-img ll${d.logoDark ? ' has-d' : ''}" src="${esc(d.logo)}" alt="${esc(d.brand)}">` + (d.logoDark ? `<img width="108" height="36" class="logo-img ld" src="${esc(d.logoDark)}" alt="${esc(d.brand)}">` : '') : '';
   const lonly = d.logo && d.logoOnly !== false;
   const bTxt = lonly ? '' : `<span>${esc(d.brand)}</span>`;
   const bTxtB = lonly ? '' : `<b>${esc(d.brand)}</b>`;
@@ -130,7 +130,6 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     const heroSlides = (d.slides && d.slides.length ? d.slides : [{ title: d.heroTitle, text: d.heroText, button: d.cta, link: 'contact.html' }]).map((s) => `<span class="chip">${esc(d.tagline)}</span><h1>${esc(s.title)}</h1><p class="lead">${esc(s.text)}</p><a class="btn" href="${esc(s.link || 'contact.html')}">${esc(s.button || d.cta)}</a>`);
     const feat = d.works.map(workCard);
     body = `<section class="hero"><div class="wrap">${slider('hero-sl', heroSlides)}</div></section>` + sec('tint', d.servicesTitle, d.servicesSub, catCards) + (feat.length ? sec('', d.worksTitle, d.worksSub, slider('work-sl', feat) + '<p style="text-align:center;margin-top:18px"><a class="btn" href="works.html">كل الأعمال</a></p>') : '') + secNumbers + secSteps + secTesti + sec('tint', d.homeIntroTitle, d.homeIntroText, '') + secForm + sec('', 'الأسئلة الشائعة', '', faq);
-    document.title = d.brand + ' | ' + d.heroTitle;
   } else if (page === 'about') {
     const li = (arr) => `<div class="grid g3">${(arr || []).map((x, i) => `<div class="card"><span class="num">${i + 1}</span>${x.title ? `<h3>${esc(x.title)}</h3>` : ''}${x.text ? `<p>${esc(x.text)}</p>` : ''}</div>`).join('')}</div>`;
     const paras = String(d.aboutIntro || '').split(/\n\s*\n/).map((p) => `<p class="about-p">${esc(p.trim())}</p>`).join('');
@@ -141,6 +140,10 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   else if (page === 'works') body = sec('tint', d.worksTitle, d.worksSub, d.works.length ? slider('work-sl', d.works.map(workCard)) + works : '<p class="sub" style="text-align:center">قريباً: نضيف هنا أعمالنا.</p>');
   else if (page === 'contact') { const sh = d.showContactInfo === true; const cc = (cls, ico, title, sub, href, ext) => `<a class="cc ${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="cc-ico">${ico}</span><span class="cc-tx"><b>${title}</b><small>${sub}</small></span><span class="cc-go">‹</span></a>`; body = sec('tint', d.contactTitle, d.closingText, `<div class="cc-list">${cc('wa', ICO.wa, 'واتساب', sh ? `<bdi>${esc(phShown)}</bdi>` : 'رد سريع على طلبك', wa, true)}${cc('tg', ICO.tg, 'تيليجرام', sh ? `<bdi>@${esc(tg)}</bdi>` : 'راسلنا في أي وقت', `https://t.me/${esc(tg)}`, true)}${cc('ph', '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>', 'اتصال مباشر', sh ? `<bdi>${esc(phShown)}</bdi>` : 'نرد عليك في أقرب وقت', `tel:+${ph}`, false)}${cc('fb', ICO.fb, 'فيسبوك', sh ? `<bdi>${esc(d.contactHandle)}</bdi>` : 'تابع صفحتنا', esc(d.contactFacebook || 'https://www.facebook.com/aslam19980'), true)}</div>`) + secForm + sec('', 'الأسئلة الشائعة', '', faq); }
   document.getElementById('app').innerHTML = head + body + foot;
+  { const K = page.charAt(0).toUpperCase() + page.slice(1), tt = d['seo' + K + 'Title'], dd = d['seo' + K + 'Desc'];
+    const setM = (sel, v) => { const e = document.querySelector(sel); if (e && v) e.setAttribute('content', v); };
+    if (tt) { document.title = tt; setM('meta[property="og:title"]', tt); }
+    if (dd) { setM('meta[name="description"]', dd); setM('meta[property="og:description"]', dd); } }
   document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => { const nm = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('siteMode', nm); } catch (e) {} applyTheme(d); }));
   const dr = document.querySelector('.drawer'), bg = document.querySelector('.drawer-bg'), bb = document.querySelector('.burger');
   const setDr = (o) => { dr.classList.toggle('open', o); bg.classList.toggle('open', o); bb.setAttribute('aria-expanded', o); dr.setAttribute('aria-hidden', !o); };
