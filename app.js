@@ -8,23 +8,29 @@ const FONTS = {
   gess: "'GE SS Two','Cairo',sans-serif",
 };
 const mix = (a, b, t) => { const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
-const THEMES = {
-  teal: {},
-  cream: { '--c1': '#4a3418', '--c2': '#a8741a', '--accent': '#c9972b', '--c3': '#f6efe0', '--ink': '#2b2218', '--mut': '#6b5d4a', '--line': '#e6dcc6', '--hero-a': '#4a3418', '--hero-b': '#8a6a2e', '--bg': '#fffaf0', '--card': '#fffdf7' },
-  green: { '--c1': '#12372a', '--c2': '#2e8b57', '--accent': '#e0b44c', '--c3': '#eef6f0', '--ink': '#14281f', '--mut': '#506a5c', '--line': '#d6e6dc', '--hero-a': '#12372a', '--hero-b': '#2e8b57' },
-  purple: { '--c1': '#2d1b4e', '--c2': '#7c4dcc', '--accent': '#f0b429', '--c3': '#f3eefb', '--ink': '#21172f', '--mut': '#5f5473', '--line': '#e2d9f1', '--hero-a': '#2d1b4e', '--hero-b': '#6a3fb8' },
-  dark: { '--c1': '#e8eef5', '--c2': '#3cc3bb', '--accent': '#d4a24c', '--c3': '#1b2733', '--ink': '#dbe5ee', '--mut': '#9fb1c0', '--line': '#2a3a4a', '--hero-a': '#0a1522', '--hero-b': '#0d3b43', '--bg': '#0f1720', '--card': '#17222e' }
+const TPL = {
+  classic: { '--c1': '#0b2545', '--c2': '#0e8f8a', '--accent': '#d4a24c', '--c3': '#eef5f7', '--ink': '#14232f', '--mut': '#4f6372', '--line': '#d9e4ea', '--hero-a': '#0b2545', '--hero-b': '#0e6f78', '--hero-ink': '#ffffff', '--bg': '#ffffff', '--card': '#ffffff', '--btn-ink': '#0b2545' },
+  elegant: { '--c1': '#3d2c14', '--c2': '#a06f1c', '--accent': '#c9972b', '--c3': '#f5ecd9', '--ink': '#2b2218', '--mut': '#6b5d4a', '--line': '#e8dcc2', '--hero-a': '#f8efd9', '--hero-b': '#ecd9a8', '--hero-ink': '#3d2c14', '--bg': '#fcf7ec', '--card': '#fffdf8', '--btn-ink': '#2b2218' },
+  bold: { '--c1': '#e8eef5', '--c2': '#3cc3bb', '--accent': '#3cc3bb', '--c3': '#1a2531', '--ink': '#dbe5ee', '--mut': '#9fb1c0', '--line': '#273544', '--hero-a': '#08111c', '--hero-b': '#0d3b43', '--hero-ink': '#ffffff', '--bg': '#0f1720', '--card': '#162130', '--btn-ink': '#06121a' }
 };
+const lum = (h) => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
 const applyTheme = (d) => {
-  const r = document.documentElement, name = d.theme || 'teal';
-  let t = THEMES[name] || {};
-  if (name === 'custom' && /^#[0-9a-fA-F]{6}$/.test(d.customColor || '')) {
-    const m = d.customColor;
-    t = { '--c1': mix(m, '#000000', 0.62), '--c2': m, '--c3': mix(m, '#ffffff', 0.92), '--line': mix(m, '#ffffff', 0.82), '--hero-a': mix(m, '#000000', 0.62), '--hero-b': m };
+  const r = document.documentElement;
+  let name = new URLSearchParams(location.search).get('template') || d.template || 'classic';
+  if (!TPL[name]) name = 'classic';
+  const t = Object.assign({}, TPL[name]);
+  const m = (new URLSearchParams(location.search).get('color') ? '#' + new URLSearchParams(location.search).get('color') : (d.useCustomColor ? d.customColor : '')) || '';
+  if (/^#[0-9a-fA-F]{6}$/.test(m)) {
+    t['--c2'] = m;
+    if (name === 'classic') Object.assign(t, { '--c1': mix(m, '#000000', 0.62), '--c3': mix(m, '#ffffff', 0.92), '--line': mix(m, '#ffffff', 0.82), '--hero-a': mix(m, '#000000', 0.62), '--hero-b': m });
+    if (name === 'elegant') Object.assign(t, { '--accent': m, '--c1': mix(m, '#000000', 0.62), '--c3': mix(m, '#ffffff', 0.9), '--line': mix(m, '#ffffff', 0.78), '--hero-a': mix(m, '#ffffff', 0.9), '--hero-b': mix(m, '#ffffff', 0.74), '--bg': mix(m, '#ffffff', 0.97), '--hero-ink': mix(m, '#000000', 0.7) });
+    if (name === 'bold') Object.assign(t, { '--accent': m, '--hero-a': mix(m, '#000000', 0.82), '--hero-b': mix(m, '#000000', 0.55) });
+    t['--btn-ink'] = name === 'classic' ? (lum(t['--accent']) > 0.55 ? t['--c1'] : '#ffffff') : (lum(m) > 0.55 ? '#14181d' : '#ffffff');
   }
-  ['--c1', '--c2', '--accent', '--c3', '--ink', '--mut', '--line', '--hero-a', '--hero-b', '--bg', '--card'].forEach((k) => r.style.removeProperty(k));
+  ['--c1', '--c2', '--accent', '--c3', '--ink', '--mut', '--line', '--hero-a', '--hero-b', '--hero-ink', '--bg', '--card', '--btn-ink'].forEach((k) => r.style.removeProperty(k));
   Object.entries(t).forEach(([k, v]) => r.style.setProperty(k, v));
-  r.dataset.theme = name;
+  r.dataset.tpl = name;
+  r.dataset.theme = name === 'bold' ? 'dark' : 'light';
 };
 const applyFont = (d) => document.documentElement.style.setProperty('--font', FONTS[d.fontChoice] || FONTS.cairo);
 const ICO = {
