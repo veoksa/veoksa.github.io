@@ -144,3 +144,23 @@ body{background:var(--bg,#fff)}
 [data-tpl=bold] .nav{border-bottom:1px solid var(--line)}
 
 @media(max-width:700px){header .soc{display:none!important}.nav-in{flex-wrap:nowrap;min-height:64px}}
+
+/* footer icons: outlined circles, one row, follow theme */
+footer{border-top:1px solid var(--line);margin-top:8px}
+footer .soc{flex-wrap:nowrap!important;gap:7px!important;justify-content:center!important;padding:0 8px!important}
+footer .soc a{flex:0 0 auto;width:38px!important;height:38px!important;background:transparent!important;color:var(--c2)!important;border:1.5px solid var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent);transition:all .2s}
+footer .soc a svg{width:19px;height:19px}
+footer .soc a:hover{background:var(--accent)!important;color:var(--btn-ink,#fff)!important;transform:translateY(-2px)}
+@media(max-width:380px){footer .soc{gap:5px!important}footer .soc a{width:35px!important;height:35px!important}}
+
+/* footer: dark band, plain glyph icons (no circles) */
+footer{background:var(--hero-a);color:rgba(255,255,255,.72);border-top:0;margin-top:0;padding:30px 0 26px}
+[data-tpl=elegant] footer{background:var(--c1)}
+footer .soc{gap:6px!important}
+footer .soc a,footer .soc a:hover{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;width:40px!important;height:40px!important;transform:none}
+footer .soc a:hover{color:var(--accent)!important}
+footer .soc a svg{width:22px;height:22px}
+@media(max-width:380px){footer .soc a{width:36px!important;height:36px!important}footer .soc a svg{width:20px;height:20px}}
+html[data-theme] footer .soc a{color:#fff!important}
+html[data-theme] footer .soc a:hover{color:var(--accent)!important}
+footer{border-top:1px solid rgba(255,255,255,.1)}
