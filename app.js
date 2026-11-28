@@ -32,6 +32,9 @@ const applyTheme = (d) => {
   r.dataset.tpl = name;
   r.dataset.theme = name === 'bold' ? 'dark' : 'light';
 };
+const CATPAL = { classic: ['#0e8f8a', '#c8692c', '#5a4fc2', '#b0306a'], elegant: ['#a06f1c', '#8a3a2a', '#3f6b5a', '#4a4a8a'], bold: ['#3cc3bb', '#f0a24b', '#b48cf2', '#f06a8a'] };
+const catColor = (c, ci) => { const t = document.documentElement.dataset.tpl || 'classic'; const p = CATPAL[t] || CATPAL.classic; return /^#[0-9a-fA-F]{6}$/.test(c.color || '') ? c.color : p[ci % p.length]; };
+const catStyle = (c, ci) => { const col = catColor(c, ci); return `--cc:${col};--ci:${lum(col) > 0.6 ? '#14181d' : '#ffffff'}`; };
 const applyFont = (d) => document.documentElement.style.setProperty('--font', FONTS[d.fontChoice] || FONTS.cairo);
 const ICO = {
   sc: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.2 2c2.6 0 4.6 1.9 4.6 4.7v2.1c.3.1.6.2 1 .1.4-.1.8.1.9.5.1.4-.2.7-.5.9-.4.2-1 .3-1.3.6-.1.2 0 .5.1.7.6 1.3 1.6 2.3 3 2.8.3.1.4.3.3.6-.2.5-1.2.7-1.7.8-.2.3-.1.9-.5 1.1-.5.2-1.2-.1-2 .1-1 .3-1.7 1.8-3.9 1.8s-2.9-1.5-3.9-1.8c-.8-.2-1.5.1-2-.1-.4-.2-.3-.8-.5-1.1-.5-.1-1.5-.3-1.7-.8-.1-.3 0-.5.3-.6 1.4-.5 2.4-1.5 3-2.8.1-.2.2-.5.1-.7-.3-.3-.9-.4-1.3-.6-.3-.2-.6-.5-.5-.9.1-.4.5-.6.9-.5.4.1.7 0 1-.1V6.7C7.5 3.900 9.600 2 12.200 2z"/></svg>',
@@ -65,14 +68,14 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const lp = ['right','center','left'].includes(d.logoPosition) ? d.logoPosition : 'right';
   const logoImg = d.logo ? `<img class="logo-img" src="${esc(d.logo)}" alt="${esc(d.brand)}">` : '';
   const subOf = (id) => {
-    if (id === 'services') return d.categories.map((c, ci) => ({ h: `services.html#cat-${ci + 1}`, t: c.title, kids: (c.services || []).map((x) => x.title) }));
-    if (id === 'works') return d.categories.filter((c) => (d.works || []).some((w) => w.category === c.title)).map((c) => ({ h: `works.html#wcat-${d.categories.indexOf(c) + 1}`, t: c.title, kids: [] }));
+    if (id === 'services') return d.categories.map((c, ci) => ({ st: catStyle(c, ci), h: `services.html#cat-${ci + 1}`, t: c.title, kids: (c.services || []).map((x) => x.title) }));
+    if (id === 'works') return d.categories.filter((c) => (d.works || []).some((w) => w.category === c.title)).map((c) => ({ st: catStyle(c, d.categories.indexOf(c)), h: `works.html#wcat-${d.categories.indexOf(c) + 1}`, t: c.title, kids: [] }));
     return [];
   };
   const drawerLinks = NAV.map(([h, t, id]) => {
     const subs = subOf(id);
     if (!subs.length) return `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`;
-    return `<div class="dr-grp${id === page ? ' open' : ''}"><div class="dr-row"><a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a><button class="dr-chev" type="button" aria-label="القائمة الفرعية" aria-expanded="${id === page}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="dr-sub"><div class="dr-in">${subs.map((x) => `<a class="dr-cat" href="${x.h}">${esc(x.t)}</a>${x.kids.map((k) => `<a class="dr-svc" href="${x.h}">${esc(k)}</a>`).join('')}`).join('')}</div></div></div>`;
+    return `<div class="dr-grp${id === page ? ' open' : ''}"><div class="dr-row"><a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a><button class="dr-chev" type="button" aria-label="القائمة الفرعية" aria-expanded="${id === page}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="dr-sub"><div class="dr-in">${subs.map((x) => `<a class="dr-cat" style="${x.st}" href="${x.h}">${esc(x.t)}</a>${x.kids.map((k) => `<a class="dr-svc" style="${x.st}" href="${x.h}">${esc(k)}</a>`).join('')}`).join('')}</div></div></div>`;
   }).join('');
   const linksHtml = NAV.map(([h, t, id]) => `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`).join('');
   const head = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}<span>${esc(d.brand)}</span></a>
@@ -80,9 +83,9 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a><button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
     <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}<span>${esc(d.brand)}</span></div><nav>${drawerLinks}</nav></aside>`;
   const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer>${socials(d, wa, tg)}<div>© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
-  const services = d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>
+  const services = d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}" style="${catStyle(c, ci)}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>
     <div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}<a class="btn sm order" href="${ph ? 'https://wa.me/' + ph + '?text=' + encodeURIComponent(String(d.orderMsg || 'السلام عليكم، أرغب بطلب خدمة: {service}').replace('{service}', s.title)) : wa}" target="_blank" rel="noopener">${esc(d.orderBtnText || 'اطلب الخدمة الآن')}</a></div>`).join('')}</div></div>`).join('');
-  const catCards = `<div class="grid g3">${d.categories.map((c, ci) => `<a class="card catcard" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('')}</div>`;
+  const catCards = `<div class="grid g3">${d.categories.map((c, ci) => `<a class="card catcard" style="${catStyle(c, ci)}" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('')}</div>`;
   const cats = d.categories.map((c) => c.title);
   const workCard = (w) => `<article class="card work"><span class="tag">${esc(w.type)}</span>${w.video ? `<video controls playsinline preload="metadata" poster="${esc(w.image)}" src="${esc(w.video)}"></video>` : (w.image ? `<img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}">` : '')}<h3>${esc(w.title)}</h3><p>${esc(w.note)}</p></article>`;
   const works = cats.filter((c) => d.works.some((w) => w.category === c)).map((c) => `<div class="catblock" id="wcat-${cats.indexOf(c) + 1}"><h3 class="cat-h">${esc(c)}</h3><div class="grid g3">${d.works.filter((w) => w.category === c).map(workCard).join('')}</div></div>`).join('');

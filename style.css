@@ -186,3 +186,12 @@ html[data-theme] footer .soc a:hover{color:#fff!important}
 .catblock{scroll-margin-top:84px}
 .about-intro{max-width:720px;font-size:18px;line-height:2;color:var(--ink)}
 .card .btn.order{margin-top:14px;width:100%}
+
+/* per-category colors */
+.catblock .cat-h{color:var(--cc,var(--c2))}
+.catblock .card{border-top:3px solid var(--cc,var(--accent))}
+.catblock .num{background:var(--cc,var(--c2));color:var(--ci,#fff)}
+.catblock .btn.order{background:var(--cc,var(--accent));color:var(--ci,#fff)!important}
+.catcard{border-top:3px solid var(--cc,var(--accent))}.catcard .more{color:var(--cc,var(--c2))}
+.drawer .dr-in a.dr-cat{color:var(--cc,var(--c1))}
+.drawer .dr-in a.dr-svc::before{background:var(--cc,var(--accent))}
