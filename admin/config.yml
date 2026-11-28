@@ -99,14 +99,19 @@ collections:
               - { name: text, label: وصف إضافي (اختياري), widget: text, required: false }
           - { name: seoIndexTitle, label: 'SEO عنوان صفحة الرئيسية (يظهر في جوجل وتبويب المتصفح، 50 إلى 60 حرفاً)', widget: string, required: false }
           - { name: seoIndexDesc, label: 'SEO وصف صفحة الرئيسية (يظهر تحت العنوان في جوجل، 120 إلى 160 حرفاً)', widget: text, required: false }
+          - { name: seoIndexKeywords, label: 'SEO كلمات البحث لصفحة الرئيسية (افصل بينها بفاصلة)', widget: text, required: false }
           - { name: seoServicesTitle, label: 'SEO عنوان صفحة الخدمات (يظهر في جوجل وتبويب المتصفح، 50 إلى 60 حرفاً)', widget: string, required: false }
           - { name: seoServicesDesc, label: 'SEO وصف صفحة الخدمات (يظهر تحت العنوان في جوجل، 120 إلى 160 حرفاً)', widget: text, required: false }
+          - { name: seoServicesKeywords, label: 'SEO كلمات البحث لصفحة الخدمات (افصل بينها بفاصلة)', widget: text, required: false }
           - { name: seoWorksTitle, label: 'SEO عنوان صفحة الأعمال (يظهر في جوجل وتبويب المتصفح، 50 إلى 60 حرفاً)', widget: string, required: false }
           - { name: seoWorksDesc, label: 'SEO وصف صفحة الأعمال (يظهر تحت العنوان في جوجل، 120 إلى 160 حرفاً)', widget: text, required: false }
+          - { name: seoWorksKeywords, label: 'SEO كلمات البحث لصفحة الأعمال (افصل بينها بفاصلة)', widget: text, required: false }
           - { name: seoAboutTitle, label: 'SEO عنوان صفحة من نحن (يظهر في جوجل وتبويب المتصفح، 50 إلى 60 حرفاً)', widget: string, required: false }
           - { name: seoAboutDesc, label: 'SEO وصف صفحة من نحن (يظهر تحت العنوان في جوجل، 120 إلى 160 حرفاً)', widget: text, required: false }
+          - { name: seoAboutKeywords, label: 'SEO كلمات البحث لصفحة من نحن (افصل بينها بفاصلة)', widget: text, required: false }
           - { name: seoContactTitle, label: 'SEO عنوان صفحة التواصل (يظهر في جوجل وتبويب المتصفح، 50 إلى 60 حرفاً)', widget: string, required: false }
           - { name: seoContactDesc, label: 'SEO وصف صفحة التواصل (يظهر تحت العنوان في جوجل، 120 إلى 160 حرفاً)', widget: text, required: false }
+          - { name: seoContactKeywords, label: 'SEO كلمات البحث لصفحة التواصل (افصل بينها بفاصلة)', widget: text, required: false }
           - { name: tickerOn, label: إظهار شريط الأخبار, widget: boolean, default: true, required: false }
           - { name: tickerLabel, label: عنوان شريط الأخبار, widget: string, required: false }
           - label: عناصر شريط الأخبار
