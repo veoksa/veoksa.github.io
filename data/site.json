@@ -24,7 +24,56 @@
   "homeIntroText": "هدفنا أن ننقل مشروعك إلى مستوى أفضل، ونصنع لك حضوراً رقمياً يليق بطموحاتك.",
   "worksTitle": "أعمالنا",
   "worksSub": "نماذج تجريبية من أعمالنا، مرتبة حسب القسم.",
-  "works": [],
+  "works": [
+    {
+      "category": "التصميم والمونتاج",
+      "type": "فيديو",
+      "title": "ترويج حواري لمكاتب السفر",
+      "note": "فيديو تجريبي (عينة)",
+      "image": "images/work-1.jpg",
+      "video": "videos/work-1.mp4"
+    },
+    {
+      "category": "التسويق والنمو",
+      "type": "ريلز",
+      "title": "ريل البوابات الثلاث",
+      "note": "فيديو تجريبي (عينة)",
+      "image": "images/work-2.jpg",
+      "video": "videos/work-2.mp4"
+    },
+    {
+      "category": "التسويق والنمو",
+      "type": "ريلز",
+      "title": "فيديو تجريبي ٣",
+      "note": "عينة",
+      "image": "images/work-3.jpg",
+      "video": "videos/work-3.mp4"
+    },
+    {
+      "category": "التسويق والنمو",
+      "type": "ريلز",
+      "title": "فيديو تجريبي ٤",
+      "note": "عينة",
+      "image": "images/work-4.jpg",
+      "video": "videos/work-4.mp4"
+    },
+    {
+      "category": "التصميم والمونتاج",
+      "type": "فيديو",
+      "title": "فيديو تجريبي ٥",
+      "note": "عينة",
+      "image": "images/work-5.jpg",
+      "video": "videos/work-5.mp4"
+    },
+    {
+      "category": "التصميم والمونتاج",
+      "type": "فيديو",
+      "title": "فيديو تجريبي ٦",
+      "note": "عينة",
+      "image": "images/work-6.jpg",
+      "video": "videos/work-6.mp4"
+    }
+  ],
   "contactTitle": "تواصل معنا",
   "categories": [
     {
@@ -92,5 +141,6 @@
       "button": "شوف الأعمال",
       "link": "works.html"
     }
-  ]
+  ],
+  "contactFacebook": "https://www.facebook.com/share/1CJ49iuc7i/"
 }
