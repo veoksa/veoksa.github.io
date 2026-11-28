@@ -9,9 +9,9 @@ const FONTS = {
 };
 const mix = (a, b, t) => { const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
 const TPL = {
-  classic: { '--c1': '#0b2545', '--c2': '#0e8f8a', '--accent': '#d4a24c', '--c3': '#eef5f7', '--ink': '#14232f', '--mut': '#4f6372', '--line': '#d9e4ea', '--hero-a': '#0b2545', '--hero-b': '#0e6f78', '--hero-ink': '#ffffff', '--bg': '#ffffff', '--card': '#ffffff', '--btn-ink': '#0b2545' },
-  elegant: { '--c1': '#3d2c14', '--c2': '#a06f1c', '--accent': '#c9972b', '--c3': '#f5ecd9', '--ink': '#2b2218', '--mut': '#6b5d4a', '--line': '#e8dcc2', '--hero-a': '#f8efd9', '--hero-b': '#ecd9a8', '--hero-ink': '#3d2c14', '--bg': '#fcf7ec', '--card': '#fffdf8', '--btn-ink': '#2b2218' },
-  bold: { '--c1': '#e8eef5', '--c2': '#3cc3bb', '--accent': '#3cc3bb', '--c3': '#1a2531', '--ink': '#dbe5ee', '--mut': '#9fb1c0', '--line': '#273544', '--hero-a': '#08111c', '--hero-b': '#0d3b43', '--hero-ink': '#ffffff', '--bg': '#0f1720', '--card': '#162130', '--btn-ink': '#06121a' }
+  classic: { '--c1': '#0a1f44', '--c2': '#1d6fe0', '--accent': '#2b8cff', '--c3': '#eef4fc', '--ink': '#0f1b2e', '--mut': '#52607a', '--line': '#d6e1f2', '--hero-a': '#061a3a', '--hero-b': '#0d4bb0', '--hero-ink': '#ffffff', '--bg': '#ffffff', '--card': '#ffffff', '--btn-ink': '#ffffff' },
+  elegant: { '--c1': '#0b1b2b', '--c2': '#0891b2', '--accent': '#06b6d4', '--c3': '#eef9fc', '--ink': '#0f1f2b', '--mut': '#4a6070', '--line': '#d5e8ef', '--hero-a': '#f7fcfe', '--hero-b': '#dcf1f8', '--hero-ink': '#0b1b2b', '--bg': '#ffffff', '--card': '#ffffff', '--btn-ink': '#031a22' },
+  bold: { '--c1': '#e6edf7', '--c2': '#3b82f6', '--accent': '#3b82f6', '--c3': '#12161d', '--ink': '#dfe6f0', '--mut': '#93a0b4', '--line': '#232b37', '--hero-a': '#07090d', '--hero-b': '#0b1f4a', '--hero-ink': '#ffffff', '--bg': '#0a0c10', '--card': '#11151c', '--btn-ink': '#ffffff' }
 };
 const lum = (h) => { const n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
 const applyTheme = (d) => {
@@ -34,7 +34,7 @@ const applyTheme = (d) => {
 };
 const CATPAL = { classic: ['#0e8f8a', '#c8692c', '#5a4fc2', '#b0306a'], elegant: ['#a06f1c', '#8a3a2a', '#3f6b5a', '#4a4a8a'], bold: ['#3cc3bb', '#f0a24b', '#b48cf2', '#f06a8a'] };
 const catColor = (c, ci) => { const t = document.documentElement.dataset.tpl || 'classic'; const p = CATPAL[t] || CATPAL.classic; return /^#[0-9a-fA-F]{6}$/.test(c.color || '') ? c.color : p[ci % p.length]; };
-const catStyle = (c, ci) => { const col = catColor(c, ci); return `--cc:${col};--ci:${lum(col) > 0.6 ? '#14181d' : '#ffffff'}`; };
+const catStyle = () => '';
 const applyFont = (d) => document.documentElement.style.setProperty('--font', FONTS[d.fontChoice] || FONTS.cairo);
 const ICO = {
   sc: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.2 2c2.6 0 4.6 1.9 4.6 4.7v2.1c.3.1.6.2 1 .1.4-.1.8.1.9.5.1.4-.2.7-.5.9-.4.2-1 .3-1.3.6-.1.2 0 .5.1.7.6 1.3 1.6 2.3 3 2.8.3.1.4.3.3.6-.2.5-1.2.7-1.7.8-.2.3-.1.9-.5 1.1-.5.2-1.2-.1-2 .1-1 .3-1.7 1.8-3.9 1.8s-2.9-1.5-3.9-1.8c-.8-.2-1.5.1-2-.1-.4-.2-.3-.8-.5-1.1-.5-.1-1.5-.3-1.7-.8-.1-.3 0-.5.3-.6 1.4-.5 2.4-1.5 3-2.8.1-.2.2-.5.1-.7-.3-.3-.9-.4-1.3-.6-.3-.2-.6-.5-.5-.9.1-.4.5-.6.9-.5.4.1.7 0 1-.1V6.7C7.5 3.900 9.600 2 12.200 2z"/></svg>',
@@ -78,14 +78,24 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     return `<div class="dr-grp${id === page ? ' open' : ''}"><div class="dr-row"><a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a><button class="dr-chev" type="button" aria-label="القائمة الفرعية" aria-expanded="${id === page}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="dr-sub"><div class="dr-in">${subs.map((x) => `<a class="dr-cat" style="${x.st}" href="${x.h}">${esc(x.t)}</a>${x.kids.map((k) => `<a class="dr-svc" style="${x.st}" href="${x.h}">${esc(k)}</a>`).join('')}`).join('')}</div></div></div>`;
   }).join('');
   const linksHtml = NAV.map(([h, t, id]) => `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`).join('');
-  const head = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}<span>${esc(d.brand)}</span></a>
+  const tpl = document.documentElement.dataset.tpl || 'classic';
+  const tkItems = (d.tickerItems || []).map((x) => (typeof x === 'string' ? x : x.text)).filter(Boolean);
+  const tkIn = tkItems.map((t) => `<span>${esc(t)}</span>`).join('');
+  const tk = d.tickerOn !== false && tkItems.length ? `<div class="ticker"><span class="tk-label">${esc(d.tickerLabel || 'جديد')}</span><div class="tk-track"><div class="tk-move">${tkIn}${tkIn}</div></div></div>` : '';
+  const head0 = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}<span>${esc(d.brand)}</span></a>
     <nav class="links">${linksHtml}</nav>
     ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a><button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
     <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}<span>${esc(d.brand)}</span></div><nav>${drawerLinks}</nav></aside>`;
-  const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer>${socials(d, wa, tg)}<div>© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
-  const services = d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}" style="${catStyle(c, ci)}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>
-    <div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}<a class="btn sm order" href="${ph ? 'https://wa.me/' + ph + '?text=' + encodeURIComponent(String(d.orderMsg || 'السلام عليكم، أرغب بطلب خدمة: {service}').replace('{service}', s.title)) : wa}" target="_blank" rel="noopener">${esc(d.orderBtnText || 'اطلب الخدمة الآن')}</a></div>`).join('')}</div></div>`).join('');
-  const catCards = `<div class="grid g3">${d.categories.map((c, ci) => `<a class="card catcard" style="${catStyle(c, ci)}" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('')}</div>`;
+  const head = (tpl === 'classic' ? tk : '') + head0.replace('</header>', '</header>' + (tpl === 'classic' ? '' : tk));
+  const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer class="ft"><div class="wrap ft-in"><div class="ft-brand">${logoImg}<b>${esc(d.brand)}</b><span>${esc(d.tagline)}</span></div><nav class="ft-links">${linksHtml}</nav><div class="ft-soc">${socials(d, wa, tg)}</div></div><div class="ft-copy">© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
+  const orderBtn = (t) => `<a class="btn sm order" href="${ph ? 'https://wa.me/' + ph + '?text=' + encodeURIComponent(String(d.orderMsg || 'السلام عليكم، أرغب بطلب خدمة: {service}').replace('{service}', t)) : wa}" target="_blank" rel="noopener">${esc(d.orderBtnText || 'اطلب الخدمة الآن')}</a>`;
+  const svcCards = (c) => `<div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}${orderBtn(s.title)}</div>`).join('')}</div>`;
+  const svcRows = (c) => `<div class="rows">${c.services.map((s, i) => `<div class="row"><span class="num">${i + 1}</span><div class="rt"><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>${orderBtn(s.title)}</div>`).join('')}</div>`;
+  const services = tpl === 'bold'
+    ? `<div class="tabs"><div class="tab-bar">${d.categories.map((c) => `<button type="button">${esc(c.title)}</button>`).join('')}</div>${d.categories.map((c, ci) => `<div class="catblock tab-panel" id="cat-${ci + 1}"><p class="cat-p">${esc(c.text)}</p>${svcCards(c)}</div>`).join('')}</div>`
+    : d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>${tpl === 'elegant' ? svcRows(c) : svcCards(c)}</div>`).join('');
+  const catCardsInner = d.categories.map((c, ci) => `<a class="card catcard" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('');
+  const catCards = tpl === 'elegant' ? `<div class="catlist">${catCardsInner}</div>` : tpl === 'bold' ? `<div class="cats-h">${catCardsInner}</div>` : `<div class="grid g3">${catCardsInner}</div>`;
   const cats = d.categories.map((c) => c.title);
   const workCard = (w) => `<article class="card work"><span class="tag">${esc(w.type)}</span>${w.video ? `<video controls playsinline preload="metadata" poster="${esc(w.image)}" src="${esc(w.video)}"></video>` : (w.image ? `<img loading="lazy" src="${esc(w.image)}" alt="${esc(w.title)}">` : '')}<h3>${esc(w.title)}</h3><p>${esc(w.note)}</p></article>`;
   const works = cats.filter((c) => d.works.some((w) => w.category === c)).map((c) => `<div class="catblock" id="wcat-${cats.indexOf(c) + 1}"><h3 class="cat-h">${esc(c)}</h3><div class="grid g3">${d.works.filter((w) => w.category === c).map(workCard).join('')}</div></div>`).join('');
@@ -111,5 +121,13 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   dr.querySelector('.drawer-x').addEventListener('click', () => setDr(false));
   dr.querySelectorAll('nav a').forEach((x) => x.addEventListener('click', () => setDr(false)));
   dr.querySelectorAll('.dr-chev').forEach((b) => b.addEventListener('click', () => { const g = b.closest('.dr-grp'); const o = g.classList.toggle('open'); b.setAttribute('aria-expanded', o); }));
+  const bar = document.querySelector('.tab-bar');
+  if (bar) {
+    const btns = [...bar.children], panels = [...document.querySelectorAll('.tab-panel')];
+    const show = (n) => { btns.forEach((b, k) => b.classList.toggle('on', k === n)); panels.forEach((p, k) => p.classList.toggle('on', k === n)); };
+    btns.forEach((b, k) => b.addEventListener('click', () => show(k)));
+    const fromHash = () => { const m = location.hash.match(/^#cat-(\d+)/); show(m ? Math.min(+m[1] - 1, panels.length - 1) : 0); };
+    window.addEventListener('hashchange', fromHash); fromHash();
+  }
   initSliders();
 });
