@@ -150,6 +150,7 @@
   "contactSnapchat": "https://www.snapchat.com/add/aslamz_804",
   "logo": "",
   "logoPosition": "right",
-  "theme": "teal",
-  "customColor": "#0e8f8a"
+  "customColor": "#0e8f8a",
+  "template": "classic",
+  "useCustomColor": false
 }
