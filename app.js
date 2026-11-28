@@ -138,7 +138,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   if (page === 'index') {
     const heroSlides = (d.slides && d.slides.length ? d.slides : [{ title: d.heroTitle, text: d.heroText, button: d.cta, link: 'contact.html' }]).map((s) => `<span class="chip">${esc(d.tagline)}</span><h1>${esc(s.title)}</h1><p class="lead">${esc(s.text)}</p><a class="btn" href="${esc(s.link || 'contact.html')}">${esc(s.button || d.cta)}</a>`);
     const feat = d.works.map(workCard);
-    body = `<section class="hero"><div class="wrap">${slider('hero-sl', heroSlides)}</div></section>` + sec('tint', d.servicesTitle, d.servicesSub, catCards) + (feat.length ? sec('', d.worksTitle, d.worksSub, slider('work-sl', feat) + '<p style="text-align:center;margin-top:18px"><a class="btn" href="works.html">كل الأعمال</a></p>') : '') + secWhy + secSteps + sec('tint', d.homeIntroTitle, d.homeIntroText, '') + secForm + sec('', 'الأسئلة الشائعة', '', faq);
+    body = `<section class="hero"><div class="wrap">${slider('hero-sl', heroSlides)}</div></section>` + sec('tint', d.servicesTitle, d.servicesSub, catCards) + (feat.length ? sec('', d.worksTitle, d.worksSub, '@@GAL@@<p style="text-align:center;margin-top:18px"><a class="btn" href="works.html">كل الأعمال</a></p>') : '') + secWhy + secSteps + sec('tint', d.homeIntroTitle, d.homeIntroText, '') + secForm + sec('', 'الأسئلة الشائعة', '', faq);
   } else if (page === 'about') {
     const li = (arr) => `<div class="grid g3">${(arr || []).map((x, i) => `<div class="card"><span class="num">${i + 1}</span>${x.title ? `<h3>${esc(x.title)}</h3>` : ''}${x.text ? `<p>${esc(x.text)}</p>` : ''}</div>`).join('')}</div>`;
     const paras = String(d.aboutIntro || '').split(/\n\s*\n/).map((p) => `<p class="about-p">${esc(p.trim())}</p>`).join('');
@@ -160,7 +160,8 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     const tiles = list.map((w, i) => { const v = !!w.video; return `<button type="button" class="wk${v ? '' : ' st'}" data-i="${i}" data-cat="${esc(w.category)}" aria-label="${v ? 'تشغيل: ' : 'عرض: '}${esc(w.title)}"><span class="wk-cover">${w.image ? `<img loading="lazy" decoding="async" src="${esc(w.image)}" alt="${esc(w.title)}">` : ''}<span class="wk-play">${ico(v ? 'play' : 'zoom')}</span><span class="wk-type">${esc(w.type || '')}</span></span><span class="wk-t">${esc(w.title)}</span>${w.note ? `<span class="wk-n">${esc(w.note)}</span>` : ''}</button>`; }).join('');
     return `<div class="gal" id="gal">${cs.length > 1 ? `<div class="gal-f" role="tablist"><button type="button" class="on" data-f="">الكل</button>${cs.map((c) => `<button type="button" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}<div class="gal-g">${tiles}</div></div>`;
   };
-  if (PM && page === 'works') body = sec('tint', d.worksTitle, d.worksSub, d.works.length ? pmGal(d.works) : '<p class="sub">قريباً: نضيف هنا أعمالنا.</p>');
+  if (body.includes('@@GAL@@')) body = body.replace('@@GAL@@', pmGal(d.works));
+  if (page === 'works') body = sec('tint', d.worksTitle, d.worksSub, d.works.length ? pmGal(d.works) : '<p class="sub">قريباً: نضيف هنا أعمالنا.</p>');
   if (PM && page === 'index') {
     const wcta = (t) => `<a class="btn" href="${ph ? 'https://wa.me/' + ph : wa}" target="_blank" rel="noopener">${esc(t)}</a>`;
     const catIco = ['code', 'mega', 'pen', 'tool'];
