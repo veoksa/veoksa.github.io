@@ -39,8 +39,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const head = `<header class="nav"><div class="wrap nav-in"><a href="index.html" class="logo">${esc(d.brand)}</a>
     <nav class="links">${NAV.map(([h, t, id]) => `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>
     ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a></div></header>`;
-  const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p>
-    <a class="btn light" href="${wa}" target="_blank" rel="noopener">واتساب: <bdi>${esc(phShown)}</bdi></a> <a class="btn light" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">تيليجرام</a></div></section><footer>${socials(d, wa, tg)}<div>© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer>`;
+  const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer>${socials(d, wa, tg)}<div>© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer>`;
   const services = d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>
     <div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('')}</div></div>`).join('');
   const catCards = `<div class="grid g3">${d.categories.map((c, ci) => `<a class="card catcard" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('')}</div>`;
