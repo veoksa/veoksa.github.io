@@ -341,3 +341,17 @@ body{overflow-x:clip}
 [data-tpl=bold][data-mode=light] .card{box-shadow:0 8px 22px rgba(20,40,90,.08)}
 [data-tpl=bold][data-mode=light] .ft{box-shadow:none}
 [data-tpl=bold][data-mode=light] .ft-brand b,[data-tpl=bold][data-mode=light] .ft-links a{color:var(--ink)}
+
+.pts{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;text-align:start}
+.pts li{position:relative;padding-inline-start:20px;font-size:14.5px;line-height:1.6;color:var(--mut)}
+.pts li::before{content:"";position:absolute;inset-inline-start:0;top:.65em;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.about-intro{max-width:760px;margin:0 auto}
+.about-p{font-size:17px;line-height:1.95;color:var(--ink);margin:0 0 14px;text-align:start}
+.grid.g2{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:760px){.grid.g2{grid-template-columns:1fr 1fr}}
+.card.vm h3{font-size:20px;margin-bottom:8px}
+.ft-en{letter-spacing:.22em;font-size:11px;opacity:.7;margin-top:2px}
+.cta .btn{margin-top:6px}
+.cta h2,[data-tpl=veo] .cta h2{color:#fff}
+.cta .lead{color:#dbe6ff}
+.step>div>p:only-child{font-size:16px!important;color:var(--ink)!important;margin:0!important;line-height:1.7!important}
