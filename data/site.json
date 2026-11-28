@@ -6,7 +6,7 @@
   "defaultMode": "auto",
   "showModeBtn": true,
   "logoPosition": "right",
-  "template": "classic",
+  "template": "premium",
   "useCustomColor": false,
   "customColor": "#0e8f8a",
   "brand": "VEO | فيو",
@@ -193,6 +193,10 @@
       "a": "نتفق على التعديلات مع كل مشروع. تواصل معنا لمعرفة التفاصيل."
     }
   ],
+  "assistantOn": true,
+  "assistantTitle": "",
+  "assistantWelcome": "",
+  "assistantQA": [],
   "homeIntroTitle": "من نحن",
   "homeIntroText": "نؤمن بأن لكل مشروع فرصة للتميز، وأن الحلول المناسبة والإبداع في التنفيذ يصنعان فرقاً حقيقياً.",
   "worksTitle": "أعمالنا",
