@@ -8,6 +8,12 @@ const FONTS = {
   gess: "'GE SS Two','Cairo',sans-serif",
 };
 const applyFont = (d) => document.documentElement.style.setProperty('--font', FONTS[d.fontChoice] || FONTS.cairo);
+const ICO = {
+  fb: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5zM12 20a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20zm5-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>',
+  tg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.6 18.6 20c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.7l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.6c.9-.3 1.6.2 1.6 1z"/></svg>',
+};
+const socials = (d, wa, tg) => `<div class="soc"><a href="${esc(d.contactFacebook || 'https://www.facebook.com/aslam19980')}" target="_blank" rel="noopener" aria-label="فيسبوك">${ICO.fb}</a><a href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a><a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener" aria-label="تيليجرام">${ICO.tg}</a></div>`;
 const slider = (cls, slides) => `<div class="slider ${cls}" dir="rtl"><div class="sl-track">${slides.map((s, i) => `<div class="sl-slide${i === 0 ? ' on' : ''}">${s}</div>`).join('')}</div>${slides.length > 1 ? `<button class="sl-btn sl-next" aria-label="التالي">‹</button><button class="sl-btn sl-prev" aria-label="السابق">›</button><div class="sl-dots">${slides.map((_, i) => `<button class="sl-dot${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="شريحة ${i + 1}"></button>`).join('')}</div>` : ''}</div>`;
 const initSliders = () => document.querySelectorAll('.slider').forEach((el) => {
   const sl = [...el.querySelectorAll('.sl-slide')], dots = [...el.querySelectorAll('.sl-dot')]; let i = 0, t;
@@ -27,9 +33,9 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const tg = String(d.contactTelegram || '').replace('@','');
   const head = `<header class="nav"><div class="wrap nav-in"><a href="index.html" class="logo">${esc(d.brand)}</a>
     <nav class="links">${NAV.map(([h, t, id]) => `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>
-    <a class="btn sm" href="contact.html">${esc(d.cta)}</a></div></header>`;
+    ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a></div></header>`;
   const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p>
-    <a class="btn light" href="${wa}" target="_blank" rel="noopener">واتساب: <bdi>${esc(phShown)}</bdi></a> <a class="btn light" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">تيليجرام</a></div></section><footer>© ${esc(d.brand)}. جميع الحقوق محفوظة.</footer>`;
+    <a class="btn light" href="${wa}" target="_blank" rel="noopener">واتساب: <bdi>${esc(phShown)}</bdi></a> <a class="btn light" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">تيليجرام</a></div></section><footer>${socials(d, wa, tg)}<div>© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer>`;
   const services = d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>
     <div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('')}</div></div>`).join('');
   const catCards = `<div class="grid g3">${d.categories.map((c, ci) => `<a class="card catcard" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('')}</div>`;
@@ -46,7 +52,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     document.title = d.brand + ' | ' + d.heroTitle;
   } else if (page === 'services') body = sec('tint', d.servicesTitle, d.servicesSub, services);
   else if (page === 'works') body = sec('tint', d.worksTitle, d.worksSub, d.works.length ? slider('work-sl', d.works.map(workCard)) + works : '<p class="sub" style="text-align:center">قريباً: نضيف هنا أعمالنا.</p>');
-  else if (page === 'contact') body = sec('tint', d.contactTitle, d.closingText, `<div class="grid g3"><div class="card book"><h3>واتساب</h3><b><bdi>${esc(phShown)}</bdi></b><p><a class="btn" href="${wa}" target="_blank" rel="noopener">راسلنا على واتساب</a></p></div><div class="card book"><h3>تيليجرام</h3><b><bdi>@${esc(tg)}</bdi></b><p><a class="btn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">راسلنا على تيليجرام</a></p></div><div class="card book"><h3>اتصال</h3><b><bdi>${esc(phShown)}</bdi></b><p><a class="btn" href="tel:+${ph}">اتصل الآن</a></p></div><div class="card book"><h3>فيسبوك</h3><b><bdi>${esc(d.contactHandle)}</bdi></b><p><a class="btn" href="https://www.facebook.com/${esc(String(d.contactHandle).replace('@', ''))}" target="_blank" rel="noopener">صفحتنا</a></p></div></div>`) + sec('', 'الأسئلة الشائعة', '', faq);
+  else if (page === 'contact') body = sec('tint', d.contactTitle, d.closingText, `<div class="grid g3"><div class="card book"><h3>واتساب</h3><b><bdi>${esc(phShown)}</bdi></b><p><a class="btn" href="${wa}" target="_blank" rel="noopener">راسلنا على واتساب</a></p></div><div class="card book"><h3>تيليجرام</h3><b><bdi>@${esc(tg)}</bdi></b><p><a class="btn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">راسلنا على تيليجرام</a></p></div><div class="card book"><h3>اتصال</h3><b><bdi>${esc(phShown)}</bdi></b><p><a class="btn" href="tel:+${ph}">اتصل الآن</a></p></div><div class="card book"><h3>فيسبوك</h3><b><bdi>${esc(d.contactHandle)}</bdi></b><p><a class="btn" href="${esc(d.contactFacebook || 'https://www.facebook.com/aslam19980')}" target="_blank" rel="noopener">صفحتنا</a></p></div></div>`) + sec('', 'الأسئلة الشائعة', '', faq);
   document.getElementById('app').innerHTML = head + body + foot;
   initSliders();
 });
