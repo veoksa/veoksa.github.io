@@ -87,7 +87,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const lp = ['right','center','left'].includes(d.logoPosition) ? d.logoPosition : 'right';
   let logoImg = d.logo ? `<img width="108" height="36" class="logo-img ll${d.logoDark ? ' has-d' : ''}" src="${esc(d.logo)}" alt="${esc(d.brand)}">` + (d.logoDark ? `<img width="108" height="36" class="logo-img ld" src="${esc(d.logoDark)}" alt="${esc(d.brand)}">` : '') : '';
   if (PM && d.logoFull) { logoImg = `<img width="200" height="69" class="logo-img lfull" src="${esc(d.logoFull)}" alt="${esc(d.brand)}">`; }
-  const lonly = d.logo && d.logoOnly !== false;
+  const lonly = (d.logo && d.logoOnly !== false) || (PM && d.logoFull);
   const bTxt = lonly ? '' : `<span><bdi dir="rtl">${esc(d.brand)}</bdi></span>`;
   const bTxtB = lonly ? '' : `<b><bdi dir="rtl">${esc(d.brand)}</bdi></b>`;
   const subOf = (id) => {

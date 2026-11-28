@@ -602,3 +602,5 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 @keyframes wkIn{0%{opacity:0;transform:translateY(14px) scale(.92)}100%{opacity:1;transform:none}}
 .wk.rv.in{transition-delay:0ms!important}
 @media(prefers-reduced-motion:reduce){.gal-f button.on,.wk.pop{animation:none}.wk.out{opacity:1;transform:none}}
+.logo span,.logo b{min-width:0;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.cat-nav{background:transparent!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
