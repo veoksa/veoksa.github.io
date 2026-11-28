@@ -120,7 +120,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const svcRows = (c) => `<div class="rows">${c.services.map((s, i) => `<div class="row"><span class="num">${i + 1}</span><div class="rt"><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}${(s.points && s.points.length) ? `<ul class="pts">${s.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}${priceHtml(s)}</div>${orderBtn(s.title)}</div>`).join('')}</div>`;
   const services = tpl === 'bold'
     ? `<div class="tabs"><div class="tab-bar">${d.categories.map((c) => `<button type="button">${esc(c.title)}</button>`).join('')}</div>${d.categories.map((c, ci) => `<div class="catblock tab-panel" id="cat-${ci + 1}"><p class="cat-p">${esc(c.text)}</p>${svcCards(c)}</div>`).join('')}</div>`
-    : d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>${tpl === 'elegant' ? svcRows(c) : svcCards(c)}</div>`).join('');
+    : `<nav class="cat-nav" aria-label="أقسام الخدمات">${d.categories.map((c, ci) => `<a href="#cat-${ci + 1}"><b>${ci + 1}</b>${esc(c.title)}</a>`).join('')}</nav>` + d.categories.map((c, ci) => `<section class="catblock catsec" id="cat-${ci + 1}"><header class="cat-hd"><span class="cat-no">${ci + 1}</span><div><h3 class="cat-h">${esc(c.title)}</h3>${c.text ? `<p class="cat-p">${esc(c.text)}</p>` : ''}<span class="cat-cnt">${c.services.length} خدمات</span></div></header>${tpl === 'elegant' ? svcRows(c) : svcCards(c)}</section>`).join('');
   const catCardsInner = d.categories.map((c, ci) => `<a class="card catcard" href="services.html#cat-${ci + 1}"><h3>${esc(c.title)}</h3><p>${esc(c.text)}</p><span class="more">${c.services.length} خدمات ←</span></a>`).join('');
   const catCards = tpl === 'elegant' ? `<div class="catlist">${catCardsInner}</div>` : tpl === 'bold' ? `<div class="cats-h">${catCardsInner}</div>` : `<div class="grid g3">${catCardsInner}</div>`;
   const cats = d.categories.map((c) => c.title);
@@ -180,6 +180,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     body = heroPM + aboutPM + svcPM + worksPM + whyPM + stPM + testiPM + formPM + faqPM;
   }
   document.getElementById('app').innerHTML = head + body + foot;
+  document.querySelectorAll('.gal').forEach((gl) => { const sc = gl.closest('section'); if (sc) sc.querySelectorAll('h2,.sub').forEach((x, k) => { x.classList.add('rv'); x.style.transitionDelay = (k * 120) + 'ms'; }); const gf = gl.querySelector('.gal-f'); if (gf) { gf.classList.add('rv'); gf.style.transitionDelay = '240ms'; } gl.querySelectorAll('.wk').forEach((w, k) => { w.classList.add('rv'); w.style.transitionDelay = (320 + (k % 2) * 90) + 'ms'; }); });
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 }); document.querySelectorAll('.rv').forEach((x) => io.observe(x)); } else document.querySelectorAll('.rv').forEach((x) => x.classList.add('in'));
   document.querySelectorAll('.work video').forEach((v) => { v.setAttribute('preload', 'none'); });
   if (document.getElementById('gal')) {
@@ -191,7 +192,11 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !lb.hidden) closeLb(); });
     g.querySelectorAll('.wk').forEach((b) => b.addEventListener('click', () => { const w = d.works[+b.dataset.i]; if (!w) return; lbb.innerHTML = w.video ? `<video controls autoplay playsinline poster="${esc(w.image)}" src="${esc(w.video)}"></video><p>${esc(w.title)}</p>` : `<img src="${esc(w.image)}" alt="${esc(w.title)}"><p>${esc(w.title)}</p>`; lb.hidden = false; document.body.classList.add('lb-open'); const v = lbb.querySelector('video'); if (v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }));
     const fb = [...g.querySelectorAll('.gal-f button')];
-    const setF = (f) => { fb.forEach((x) => x.classList.toggle('on', x.dataset.f === f)); g.querySelectorAll('.wk').forEach((t) => { t.hidden = !!f && t.dataset.cat !== f; }); };
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; let ft = 0;
+    const setF = (f) => { fb.forEach((x) => x.classList.toggle('on', x.dataset.f === f)); const tl = [...g.querySelectorAll('.wk')]; const show = (t) => !f || t.dataset.cat === f;
+      if (reduce) { tl.forEach((t) => { t.hidden = !show(t); }); return; }
+      clearTimeout(ft); tl.forEach((t) => { if (!show(t) && !t.hidden) t.classList.add('out'); });
+      ft = setTimeout(() => { let k = 0; tl.forEach((t) => { t.classList.remove('out', 'pop'); if (show(t)) { t.hidden = false; void t.offsetWidth; t.style.setProperty('--pd', (k++ * 70) + 'ms'); t.classList.add('pop'); } else t.hidden = true; }); }, 200); };
     fb.forEach((x) => x.addEventListener('click', () => setF(x.dataset.f)));
     const hm = /^#wcat-(\d+)$/.exec(location.hash); if (hm && d.categories[hm[1] - 1]) setF(d.categories[hm[1] - 1].title);
   }
