@@ -41,6 +41,7 @@ collections:
             fields:
               - { name: title, label: اسم القسم, widget: string }
               - { name: text, label: وصف القسم, widget: text }
+              - { name: color, label: لون القسم (اتركه فارغاً للون التلقائي), widget: color, required: false }
               - name: services
                 label: خدمات القسم
                 widget: list
