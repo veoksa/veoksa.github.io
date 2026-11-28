@@ -7,7 +7,7 @@
   "showModeBtn": true,
   "logoPosition": "right",
   "template": "veo",
-  "useCustomColor": true,
+  "useCustomColor": false,
   "customColor": "#0e8f8a",
   "brand": "VEO | فيو",
   "tagline": "حلول رقمية تصنع الفرق",
