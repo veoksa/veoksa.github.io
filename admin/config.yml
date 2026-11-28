@@ -146,6 +146,7 @@ collections:
               - { name: text, label: النص, widget: text }
               - { name: button, label: نص الزر, widget: string }
               - { name: link, label: رابط الزر, widget: string }
+          - { name: showContactInfo, label: إظهار الرقم واسم المستخدم على بطاقات التواصل (الروابط تعمل بدونهما), widget: boolean, default: false, required: false }
           - { name: contactPhone, label: رقم الجوال بالصيغة الدولية بدون + (مثال 966509934635), widget: string }
           - { name: contactFacebook, label: رابط صفحة فيسبوك الكامل, widget: string }
           - { name: contactSnapchat, label: رابط سناب شات, widget: string, required: false }
