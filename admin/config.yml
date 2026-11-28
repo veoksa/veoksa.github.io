@@ -46,7 +46,8 @@ collections:
                 widget: list
                 fields:
                   - { name: title, label: العنوان, widget: string }
-                  - { name: text, label: وصف (اختياري), widget: text, required: false }
+                  - { name: text, label: وصف الخدمة, widget: text, required: false }
+                  - { name: price, label: 'السعر (مثال: ٢٠٠ ريال. اتركه فارغاً لإظهار السعر حسب الطلب)', widget: string, required: false }
           - name: faqs
             label: الأسئلة الشائعة
             widget: list
@@ -93,6 +94,43 @@ collections:
             required: false
             fields:
               - { name: text, label: النص, widget: string }
+          - { name: priceLabel, label: 'كلمة السعر (مثل: يبدأ من)', widget: string, required: false }
+          - { name: priceNote, label: نص عند عدم وجود سعر, widget: string, required: false }
+          - { name: numbersOn, label: إظهار قسم الإنجازات, widget: boolean, default: true, required: false }
+          - { name: numbersTitle, label: عنوان الإنجازات, widget: string, required: false }
+          - { name: numbersSub, label: وصف الإنجازات, widget: string, required: false }
+          - label: الإنجازات (خدمات قدمناها)
+            name: numbers
+            widget: list
+            required: false
+            fields:
+              - { name: value, label: الرقم, widget: string }
+              - { name: label, label: نوع الخدمة المنجزة, widget: string }
+          - { name: stepsOn, label: إظهار خطوات العمل, widget: boolean, default: true, required: false }
+          - { name: stepsTitle, label: عنوان خطوات العمل, widget: string, required: false }
+          - { name: stepsSub, label: وصف خطوات العمل, widget: string, required: false }
+          - label: خطوات العمل
+            name: steps
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: الوصف, widget: text }
+          - { name: testimonialsOn, label: إظهار آراء العملاء, widget: boolean, default: true, required: false }
+          - { name: testimonialsTitle, label: عنوان آراء العملاء, widget: string, required: false }
+          - { name: testimonialsSub, label: وصف آراء العملاء, widget: string, required: false }
+          - label: آراء العملاء
+            name: testimonials
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: اسم العميل, widget: string }
+              - { name: role, label: نشاطه (اختياري), widget: string, required: false }
+              - { name: text, label: الرأي, widget: text }
+          - { name: formOn, label: إظهار نموذج الطلب, widget: boolean, default: true, required: false }
+          - { name: formTitle, label: عنوان نموذج الطلب, widget: string, required: false }
+          - { name: formSub, label: وصف نموذج الطلب, widget: string, required: false }
+          - { name: formMsg, label: 'قالب رسالة الواتساب ({name} {service} {budget} {details})', widget: text, required: false }
           - { name: orderBtnText, label: نص زر طلب الخدمة, widget: string, required: false }
           - { name: orderMsg, label: 'رسالة الواتساب عند طلب الخدمة (اكتب {service} مكان اسم الخدمة)', widget: string, required: false }
           - { name: contactTitle, label: عنوان صفحة التواصل, widget: string }
