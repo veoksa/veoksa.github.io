@@ -15,14 +15,11 @@ collections:
         format: json
         fields:
           - name: fontChoice
-            label: الخط
+            label: الخط الرئيسي للموقع (كل الخطوط مجانية)
             widget: select
-            default: cairo
+            default: plex
             options:
               - { label: Cairo (مجاني), value: cairo }
-              - { label: ثمانية (Thmanyah) مع Vesterbro للحروف اللاتينية, value: thmanyah }
-              - { label: TRY Vesterbro, value: vesterbro }
-              - { label: GE SS Two, value: gess }
               - { label: تجوال (Tajawal، مجاني), value: tajawal }
               - { label: المراعي (Almarai، مجاني), value: almarai }
               - { label: IBM Plex Sans Arabic (مجاني), value: plex }
