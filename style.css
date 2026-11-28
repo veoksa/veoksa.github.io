@@ -184,3 +184,5 @@ html[data-theme] footer .soc a:hover{color:#fff!important}
 .drawer .dr-in a:hover{color:var(--c2);background:var(--c3)}
 .drawer{overflow-y:auto}
 .catblock{scroll-margin-top:84px}
+.about-intro{max-width:720px;font-size:18px;line-height:2;color:var(--ink)}
+.card .btn.order{margin-top:14px;width:100%}
