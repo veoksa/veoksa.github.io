@@ -98,9 +98,9 @@ collections:
               - { name: text, label: النص, widget: string }
           - { name: priceLabel, label: 'كلمة السعر (مثل: يبدأ من)', widget: string, required: false }
           - { name: priceNote, label: نص عند عدم وجود سعر, widget: string, required: false }
-          - { name: numbersOn, label: إظهار قسم الإنجازات, widget: boolean, default: true, required: false }
+          - { name: numbersOn, label: 'إظهار قسم الإنجازات (تنبيه: الأرقام الحالية أمثلة تجريبية، عدّلها بأرقامك الحقيقية)', widget: boolean, default: true, required: false }
           - { name: numbersTitle, label: عنوان الإنجازات, widget: string, required: false }
-          - { name: numbersSub, label: وصف الإنجازات, widget: string, required: false }
+          - { name: numbersSub, label: 'وصف الإنجازات (الأرقام الحالية تجريبية: استبدلها بأرقامك الحقيقية قبل نشر الموقع)', widget: string, required: false }
           - label: الإنجازات (خدمات قدمناها)
             name: numbers
             widget: list
