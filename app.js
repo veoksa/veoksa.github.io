@@ -3,9 +3,6 @@ const NAV = [['index.html','الرئيسية','index'],['services.html','خدم�
 const page = document.body.dataset.page;
 const FONTS = {
   cairo: "'Cairo','Tajawal',sans-serif",
-  thmanyah: "'Thmanyah','Vesterbro','Cairo',serif",
-  vesterbro: "'Vesterbro','Thmanyah','Cairo',serif",
-  gess: "'GE SS Two','Cairo',sans-serif",
   tajawal: "'Tajawal','Cairo',sans-serif",
   almarai: "'Almarai','Cairo',sans-serif",
   plex: "'IBM Plex Sans Arabic','Cairo',sans-serif",
@@ -52,7 +49,7 @@ const applyTheme = (d) => {
 const CATPAL = { classic: ['#0e8f8a', '#c8692c', '#5a4fc2', '#b0306a'], elegant: ['#a06f1c', '#8a3a2a', '#3f6b5a', '#4a4a8a'], bold: ['#3cc3bb', '#f0a24b', '#b48cf2', '#f06a8a'] };
 const catColor = (c, ci) => { const t = document.documentElement.dataset.tpl || 'classic'; const p = CATPAL[t] || CATPAL.classic; return /^#[0-9a-fA-F]{6}$/.test(c.color || '') ? c.color : p[ci % p.length]; };
 const catStyle = () => '';
-const applyFont = (d) => { const q = new URLSearchParams(location.search).get('font'); document.documentElement.style.setProperty('--font', FONTS[q] || FONTS[d.fontChoice] || FONTS.cairo); };
+const applyFont = (d) => { const q = new URLSearchParams(location.search).get('font'); document.documentElement.style.setProperty('--font', FONTS[q] || FONTS[d.fontChoice] || FONTS.plex); };
 const ICO = {
   sc: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.2 2c2.6 0 4.6 1.9 4.6 4.7v2.1c.3.1.6.2 1 .1.4-.1.8.1.9.5.1.4-.2.7-.5.9-.4.2-1 .3-1.3.6-.1.2 0 .5.1.7.6 1.3 1.6 2.3 3 2.8.3.1.4.3.3.6-.2.5-1.2.7-1.7.8-.2.3-.1.9-.5 1.1-.5.2-1.2-.1-2 .1-1 .3-1.7 1.8-3.9 1.8s-2.9-1.5-3.9-1.8c-.8-.2-1.5.1-2-.1-.4-.2-.3-.8-.5-1.1-.5-.1-1.5-.3-1.7-.8-.1-.3 0-.5.3-.6 1.4-.5 2.4-1.5 3-2.8.1-.2.2-.5.1-.7-.3-.3-.9-.4-1.3-.6-.3-.2-.6-.5-.5-.9.1-.4.5-.6.9-.5.4.1.7 0 1-.1V6.7C7.5 3.900 9.600 2 12.200 2z"/></svg>',
   tt: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.7a7.5 7.5 0 0 0 4.4 1.4V6.8a4.4 4.4 0 0 1-4.4-4.8z"/></svg>',
