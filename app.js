@@ -29,10 +29,21 @@ const applyTheme = (d) => {
     if (name === 'bold') Object.assign(t, { '--accent': m, '--hero-a': mix(m, '#000000', 0.82), '--hero-b': mix(m, '#000000', 0.55) });
     t['--btn-ink'] = name === 'classic' ? (lum(t['--accent']) > 0.55 ? t['--c1'] : '#ffffff') : (lum(m) > 0.55 ? '#14181d' : '#ffffff');
   }
+  const DARKO = { '--bg': '#0a0c10', '--card': '#11151c', '--c3': '#12161d', '--ink': '#dfe6f0', '--mut': '#93a0b4', '--line': '#232b37', '--c1': '#e6edf7', '--btn-ink': '#ffffff' };
+  const LIGHTO = { '--bg': '#ffffff', '--card': '#ffffff', '--c3': '#eef3fc', '--ink': '#0f1b2e', '--mut': '#52607a', '--line': '#d6e1f2', '--c1': '#0b1b4d', '--btn-ink': '#ffffff' };
+  const native = name === 'bold' ? 'dark' : 'light';
+  let mode = new URLSearchParams(location.search).get('mode');
+  try { mode = mode || localStorage.getItem('siteMode'); } catch (e) {}
+  if (mode !== 'dark' && mode !== 'light') mode = d.defaultMode === 'dark' || d.defaultMode === 'light' ? d.defaultMode : native;
+  if (mode !== native) {
+    Object.assign(t, mode === 'dark' ? DARKO : LIGHTO);
+    if (mode === 'dark' && name === 'elegant') Object.assign(t, { '--hero-a': '#0b1620', '--hero-b': '#0d2c38', '--hero-ink': '#ffffff' });
+  }
+  r.dataset.mode = mode;
   ['--c1', '--c2', '--accent', '--c3', '--ink', '--mut', '--line', '--hero-a', '--hero-b', '--hero-ink', '--bg', '--card', '--btn-ink'].forEach((k) => r.style.removeProperty(k));
   Object.entries(t).forEach(([k, v]) => r.style.setProperty(k, v));
   r.dataset.tpl = name;
-  r.dataset.theme = name === 'bold' ? 'dark' : 'light';
+  r.dataset.theme = mode;
 };
 const CATPAL = { classic: ['#0e8f8a', '#c8692c', '#5a4fc2', '#b0306a'], elegant: ['#a06f1c', '#8a3a2a', '#3f6b5a', '#4a4a8a'], bold: ['#3cc3bb', '#f0a24b', '#b48cf2', '#f06a8a'] };
 const catColor = (c, ci) => { const t = document.documentElement.dataset.tpl || 'classic'; const p = CATPAL[t] || CATPAL.classic; return /^#[0-9a-fA-F]{6}$/.test(c.color || '') ? c.color : p[ci % p.length]; };
@@ -48,6 +59,7 @@ const ICO = {
   wa: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5zM12 20a9 9 0 0 1-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A9 9 0 1 1 12 20zm5-6.7c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6.1-.2 0-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.7 3.1.6.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>',
   tg: '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M21.9 4.6 18.6 20c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.4 13.7l-4.7-1.5c-1-.3-1-1 .2-1.5L20.3 3.6c.9-.3 1.6.2 1.6 1z"/></svg>',
 };
+const MODEBTN = '<button class="mode-btn" type="button" aria-label="تبديل الوضع الليلي والنهاري"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>';
 const socials = (d, wa, tg) => `<div class="soc"><a href="${esc(d.contactFacebook || 'https://www.facebook.com/aslam19980')}" target="_blank" rel="noopener" aria-label="فيسبوك">${ICO.fb}</a><a href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a><a href="https://t.me/${esc(tg)}" target="_blank" rel="noopener" aria-label="تيليجرام">${ICO.tg}</a>${d.contactSnapchat ? `<a href="${esc(d.contactSnapchat)}" target="_blank" rel="noopener" aria-label="سناب شات">${ICO.sc}</a>` : ''}${d.contactTiktok ? `<a href="${esc(d.contactTiktok)}" target="_blank" rel="noopener" aria-label="تيك توك">${ICO.tt}</a>` : ''}${d.contactYoutube ? `<a href="${esc(d.contactYoutube)}" target="_blank" rel="noopener" aria-label="يوتيوب">${ICO.yt}</a>` : ''}${d.contactInstagram ? `<a href="${esc(d.contactInstagram)}" target="_blank" rel="noopener" aria-label="انستغرام">${ICO.ig}</a>` : ''}${d.contactX ? `<a href="${esc(d.contactX)}" target="_blank" rel="noopener" aria-label="X">${ICO.x}</a>` : ''}</div>`;
 const slider = (cls, slides) => `<div class="slider ${cls}" dir="rtl"><div class="sl-track">${slides.map((s, i) => `<div class="sl-slide${i === 0 ? ' on' : ''}">${s}</div>`).join('')}</div>${slides.length > 1 ? `<button class="sl-btn sl-next" aria-label="التالي">‹</button><button class="sl-btn sl-prev" aria-label="السابق">›</button><div class="sl-dots">${slides.map((_, i) => `<button class="sl-dot${i === 0 ? ' on' : ''}" data-i="${i}" aria-label="شريحة ${i + 1}"></button>`).join('')}</div>` : ''}</div>`;
 const initSliders = () => document.querySelectorAll('.slider').forEach((el) => {
@@ -89,7 +101,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const tk = d.tickerOn !== false && tkItems.length ? `<div class="ticker"><span class="tk-label">${esc(d.tickerLabel || 'جديد')}</span><div class="tk-track"><div class="tk-move">${tkIn}${tkIn}</div></div></div>` : '';
   const head0 = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}${bTxt}</a>
     <nav class="links">${linksHtml}</nav>
-    ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a><button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+    ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a>${d.showModeBtn === false ? '' : MODEBTN}<button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
     <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}${bTxt}</div><nav>${drawerLinks}</nav></aside>`;
   const head = (tpl === 'classic' ? tk : '') + head0.replace('</header>', '</header>' + (tpl === 'classic' ? '' : tk));
   const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer class="ft"><div class="wrap ft-in"><div class="ft-brand">${logoImg}${bTxtB}<span>${esc(d.tagline)}</span></div><nav class="ft-links">${linksHtml}</nav><div class="ft-soc">${socials(d, wa, tg)}</div></div><div class="ft-copy">© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
@@ -125,6 +137,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   else if (page === 'works') body = sec('tint', d.worksTitle, d.worksSub, d.works.length ? slider('work-sl', d.works.map(workCard)) + works : '<p class="sub" style="text-align:center">قريباً: نضيف هنا أعمالنا.</p>');
   else if (page === 'contact') { const sh = d.showContactInfo === true; const cc = (cls, ico, title, sub, href, ext) => `<a class="cc ${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="cc-ico">${ico}</span><span class="cc-tx"><b>${title}</b><small>${sub}</small></span><span class="cc-go">‹</span></a>`; body = sec('tint', d.contactTitle, d.closingText, `<div class="cc-list">${cc('wa', ICO.wa, 'واتساب', sh ? `<bdi>${esc(phShown)}</bdi>` : 'رد سريع على طلبك', wa, true)}${cc('tg', ICO.tg, 'تيليجرام', sh ? `<bdi>@${esc(tg)}</bdi>` : 'راسلنا في أي وقت', `https://t.me/${esc(tg)}`, true)}${cc('ph', '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>', 'اتصال مباشر', sh ? `<bdi>${esc(phShown)}</bdi>` : 'نرد عليك في أقرب وقت', `tel:+${ph}`, false)}${cc('fb', ICO.fb, 'فيسبوك', sh ? `<bdi>${esc(d.contactHandle)}</bdi>` : 'تابع صفحتنا', esc(d.contactFacebook || 'https://www.facebook.com/aslam19980'), true)}</div>`) + secForm + sec('', 'الأسئلة الشائعة', '', faq); }
   document.getElementById('app').innerHTML = head + body + foot;
+  document.querySelectorAll('.mode-btn').forEach((b) => b.addEventListener('click', () => { const nm = document.documentElement.dataset.mode === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('siteMode', nm); } catch (e) {} applyTheme(d); }));
   const dr = document.querySelector('.drawer'), bg = document.querySelector('.drawer-bg'), bb = document.querySelector('.burger');
   const setDr = (o) => { dr.classList.toggle('open', o); bg.classList.toggle('open', o); bb.setAttribute('aria-expanded', o); dr.setAttribute('aria-hidden', !o); };
   bb.addEventListener('click', () => setDr(true));
