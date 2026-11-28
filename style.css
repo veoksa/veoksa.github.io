@@ -1,3 +1,15 @@
+@font-face{font-family:'Tajawal';font-weight:400;font-display:swap;src:url(fonts/tajawal-400.ttf) format('truetype')}
+@font-face{font-family:'Tajawal';font-weight:500;font-display:swap;src:url(fonts/tajawal-500.ttf) format('truetype')}
+@font-face{font-family:'Tajawal';font-weight:700;font-display:swap;src:url(fonts/tajawal-700.ttf) format('truetype')}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:400;font-display:swap;src:url(fonts/kufi-400.ttf) format('truetype')}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:600;font-display:swap;src:url(fonts/kufi-600.ttf) format('truetype')}
+@font-face{font-family:'Noto Kufi Arabic';font-weight:700;font-display:swap;src:url(fonts/kufi-700.ttf) format('truetype')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/plex-400.ttf) format('truetype')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:500;font-display:swap;src:url(fonts/plex-500.ttf) format('truetype')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:700;font-display:swap;src:url(fonts/plex-700.ttf) format('truetype')}
+@font-face{font-family:'Almarai';font-weight:400;font-display:swap;src:url(fonts/almarai-400.ttf) format('truetype')}
+@font-face{font-family:'Almarai';font-weight:700;font-display:swap;src:url(fonts/almarai-700.ttf) format('truetype')}
+@font-face{font-family:'Almarai';font-weight:800;font-display:swap;src:url(fonts/almarai-800.ttf) format('truetype')}
 /* ===== ألوان وخط الموقع: غيّر هنا فقط ===== */
 :root{--c1:#0a1f44;--c2:#1d6fe0;--accent:#2b8cff;--c3:#eef4fc;--ink:#0f1b2e;--mut:#52607a;--line:#d6e1f2;--hero-a:#061a3a;--hero-b:#0d4bb0;--hero-ink:#ffffff;--font:'Cairo','Tajawal','Noto Naskh Arabic',sans-serif}
 @font-face{font-family:Thmanyah;font-weight:300;font-display:swap;src:url(fonts/Thmanyah-Light.ttf) format('truetype')}
