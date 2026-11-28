@@ -26,7 +26,9 @@ window.VeoAssist = function (d, wa) {
   const price = (s) => s.price ? 'السعر: ' + s.price : (d.priceNote || 'السعر حسب طلبك');
   const showCats = () => { say('خدماتنا مقسمة إلى ' + cats.length + ' أقسام:\n' + cats.map((c, i) => (i + 1) + '. ' + c.title).join('\n') + '\nاختر قسماً لتشوف خدماته.', 'bot'); setChips(cats.map((c) => [c.title, () => showCat(c)])); };
   const showCat = (c) => { say(c.title + (c.text ? ': ' + c.text : '') + '\n' + (c.services || []).map((s) => '• ' + s.title).join('\n'), 'bot'); setChips((c.services || []).map((s) => [s.title, () => showSvc(s)]).concat([['كل الأقسام', showCats]])); };
-  const showSvc = (s) => { const pts = (s.points || []).map((p) => '• ' + p).join('\n'); say(s.title + (s.text ? '\n' + s.text : '') + (pts ? '\n' + pts : '') + '\n' + price(s), 'bot', waBtn('اطلب هذه الخدمة عبر واتساب', orderMsg.replace('{service}', s.title))); setChips(base()); };
+  const showSvc = (s) => { const pts = (s.points || []).map((p) => '• ' + p).join('\n'); let ci = -1, si = -1; cats.forEach((c, i) => (c.services || []).forEach((x, j) => { if (x === s) { ci = i; si = j; } }));
+    const box2 = document.createElement('div'); if (ci >= 0 && window.veoSvcUrl) { const pg = el('a', 'as-wa as-pg', 'صفحة الخدمة كاملة'); pg.href = window.veoSvcUrl(ci, si); box2.append(pg); } box2.append(waBtn('اطلب هذه الخدمة عبر واتساب', orderMsg.replace('{service}', s.title)));
+    say(s.title + (s.text ? '\n' + s.text : '') + (pts ? '\n' + pts : '') + '\n' + price(s), 'bot', box2); setChips(base()); };
   const showSteps = () => { const l = steps.map((s, i) => (i + 1) + '. ' + (s.title || s.text)).filter(Boolean); say(l.length ? 'خطوات العمل معنا:\n' + l.join('\n') : 'تواصل معنا وبنوضح لك الخطوات.', 'bot', waBtn('ابدأ طلبك عبر واتساب', 'السلام عليكم، أرغب بطلب خدمة')); setChips(base()); };
   const faqChip = (re) => faqs.find((f) => re.test(norm(f.q)));
   function base() {
