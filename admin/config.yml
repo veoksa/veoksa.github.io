@@ -122,7 +122,7 @@ collections:
               - { name: text, label: النص, widget: string }
           - { name: priceLabel, label: 'كلمة السعر (مثل: يبدأ من)', widget: string, required: false }
           - { name: priceNote, label: نص عند عدم وجود سعر, widget: string, required: false }
-          - { name: numbersOn, label: 'إظهار قسم الإنجازات (تنبيه: الأرقام الحالية أمثلة تجريبية، عدّلها بأرقامك الحقيقية)', widget: boolean, default: true, required: false }
+          - { name: numbersOn, label: 'إظهار قسم الإنجازات (مخفي حالياً: أضف أرقامك الحقيقية فقط ثم فعّله)', widget: boolean, default: true, required: false }
           - { name: numbersTitle, label: عنوان الإنجازات, widget: string, required: false }
           - { name: numbersSub, label: 'وصف الإنجازات (الأرقام الحالية تجريبية: استبدلها بأرقامك الحقيقية قبل نشر الموقع)', widget: string, required: false }
           - label: الإنجازات (خدمات قدمناها)
@@ -132,6 +132,16 @@ collections:
             fields:
               - { name: value, label: الرقم, widget: string }
               - { name: label, label: نوع الخدمة المنجزة, widget: string }
+          - { name: whyOn, label: إظهار قسم ليش VEO, widget: boolean, default: true, required: false }
+          - { name: whyTitle, label: عنوان قسم ليش VEO, widget: string, required: false }
+          - { name: whySub, label: وصف قسم ليش VEO, widget: string, required: false }
+          - label: عناصر ليش VEO
+            name: whyItems
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: الوصف, widget: text, required: false }
           - { name: stepsOn, label: إظهار خطوات العمل, widget: boolean, default: true, required: false }
           - { name: stepsTitle, label: عنوان خطوات العمل, widget: string, required: false }
           - { name: stepsSub, label: وصف خطوات العمل, widget: string, required: false }
@@ -142,7 +152,7 @@ collections:
             fields:
               - { name: title, label: العنوان (اختياري), widget: string, required: false }
               - { name: text, label: الوصف, widget: text, required: false }
-          - { name: testimonialsOn, label: 'إظهار آراء العملاء (تنبيه: الآراء الحالية أمثلة تجريبية بأسماء خليجية، لازم تستبدلها بآراء عملائك الحقيقيين قبل نشر الموقع والترويج له)', widget: boolean, default: true, required: false }
+          - { name: testimonialsOn, label: 'إظهار آراء العملاء (مخفي حالياً: أضف آراء حقيقية فقط ثم فعّله)', widget: boolean, default: true, required: false }
           - { name: testimonialsTitle, label: عنوان آراء العملاء, widget: string, required: false }
           - { name: testimonialsSub, label: 'وصف آراء العملاء (أمثلة تجريبية: استبدلها بآراء حقيقية)', widget: string, required: false }
           - label: آراء العملاء
