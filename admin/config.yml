@@ -25,8 +25,9 @@ collections:
               - { label: GE SS Two, value: gess }
           - { name: logo, label: الشعار (ارفع صورة), widget: image, required: false }
           - { name: logoPosition, label: مكان الشعار والاسم, widget: select, default: right, options: [{ label: يمين, value: right }, { label: وسط, value: center }, { label: يسار, value: left }] }
-          - { name: theme, label: لون الموقع (ثيم جاهز), widget: select, default: teal, options: [{ label: أزرق وتركوازي (الحالي), value: teal }, { label: كريمي وذهبي, value: cream }, { label: أخضر, value: green }, { label: بنفسجي, value: purple }, { label: داكن, value: dark }, { label: لون مخصص (اختره في الحقل التالي), value: custom }] }
-          - { name: customColor, label: اللون المخصص (يعمل فقط مع اختيار لون مخصص), widget: color, required: false }
+          - { name: template, label: القالب (شكل الموقع كاملاً), widget: select, default: classic, options: [{ label: '🟦🟩🟨 كلاسيك: أزرق وتركوازي، زوايا دائرية', value: classic }, { label: '🟫🟨⬜ أنيق: كريمي وذهبي، خطوط رفيعة وزوايا حادة', value: elegant }, { label: '⬛🟦🟩 عصري: داكن مع توهج تركوازي', value: bold }] }
+          - { name: useCustomColor, label: استخدم لوني الخاص بدل ألوان القالب, widget: boolean, default: false, required: false }
+          - { name: customColor, label: اللون الرئيسي الخاص (يعمل مع أي قالب عند تفعيل الخيار أعلاه), widget: color, default: '#0e8f8a', required: false }
           - { name: brand, label: الاسم, widget: string }
           - { name: tagline, label: الوصف القصير, widget: string }
           - { name: heroTitle, label: العنوان الرئيسي, widget: string }
