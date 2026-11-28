@@ -35,6 +35,7 @@ collections:
           - { name: customColor, label: اللون الرئيسي الخاص (يعمل مع أي قالب عند تفعيل الخيار أعلاه), widget: color, default: '#0e8f8a', required: false }
           - { name: brand, label: الاسم, widget: string }
           - { name: tagline, label: الوصف القصير, widget: string }
+          - { name: taglineEn, label: الوصف بالإنجليزي (اختياري), widget: string, required: false }
           - { name: heroTitle, label: العنوان الرئيسي, widget: string }
           - { name: heroText, label: النص تحت العنوان, widget: text }
           - { name: cta, label: نص الزر, widget: string }
@@ -51,7 +52,8 @@ collections:
                 widget: list
                 fields:
                   - { name: title, label: العنوان, widget: string }
-                  - { name: text, label: وصف الخدمة, widget: text, required: false }
+                  - { name: text, label: وصف الخدمة (اختياري), widget: text, required: false }
+                  - { name: points, label: نقاط الخدمة (كل نقطة سطر), widget: list, field: { name: item, label: النقطة, widget: string }, required: false }
                   - { name: price, label: 'السعر (مثال: ٢٠٠ ريال. اتركه فارغاً لإظهار السعر حسب الطلب)', widget: string, required: false }
           - name: faqs
             label: الأسئلة الشائعة
@@ -75,22 +77,26 @@ collections:
               - { name: video, label: فيديو (اختياري), widget: file, required: false }
           - { name: aboutTitle, label: 'من نحن: العنوان', widget: string, required: false }
           - { name: aboutIntro, label: 'من نحن: التعريف', widget: text, required: false }
-          - { name: aboutGoalsTitle, label: 'من نحن: عنوان الأهداف', widget: string, required: false }
-          - label: 'من نحن: الأهداف'
-            name: aboutGoals
+          - { name: aboutWhyTitle, label: 'من نحن: عنوان لماذا VEO', widget: string, required: false }
+          - label: 'من نحن: لماذا VEO'
+            name: aboutWhy
             widget: list
             required: false
             fields:
-              - { name: title, label: العنوان, widget: string }
-              - { name: text, label: الوصف, widget: text }
-          - { name: aboutValuesTitle, label: 'من نحن: عنوان لماذا نحن', widget: string, required: false }
-          - label: 'من نحن: لماذا نحن'
+              - { name: title, label: النص, widget: string, required: false }
+              - { name: text, label: وصف إضافي (اختياري), widget: text, required: false }
+          - { name: aboutVisionTitle, label: 'من نحن: عنوان الرؤية', widget: string, required: false }
+          - { name: aboutVision, label: 'من نحن: الرؤية', widget: text, required: false }
+          - { name: aboutMissionTitle, label: 'من نحن: عنوان الرسالة', widget: string, required: false }
+          - { name: aboutMission, label: 'من نحن: الرسالة', widget: text, required: false }
+          - { name: aboutValuesTitle, label: 'من نحن: عنوان قيمنا', widget: string, required: false }
+          - label: 'من نحن: قيمنا'
             name: aboutValues
             widget: list
             required: false
             fields:
-              - { name: title, label: العنوان, widget: string }
-              - { name: text, label: الوصف, widget: text }
+              - { name: title, label: النص, widget: string, required: false }
+              - { name: text, label: وصف إضافي (اختياري), widget: text, required: false }
           - { name: tickerOn, label: إظهار شريط الأخبار, widget: boolean, default: true, required: false }
           - { name: tickerLabel, label: عنوان شريط الأخبار, widget: string, required: false }
           - label: عناصر شريط الأخبار
@@ -119,8 +125,8 @@ collections:
             widget: list
             required: false
             fields:
-              - { name: title, label: العنوان, widget: string }
-              - { name: text, label: الوصف, widget: text }
+              - { name: title, label: العنوان (اختياري), widget: string, required: false }
+              - { name: text, label: الوصف, widget: text, required: false }
           - { name: testimonialsOn, label: 'إظهار آراء العملاء (تنبيه: الآراء الحالية أمثلة تجريبية بأسماء خليجية، لازم تستبدلها بآراء عملائك الحقيقيين قبل نشر الموقع والترويج له)', widget: boolean, default: true, required: false }
           - { name: testimonialsTitle, label: عنوان آراء العملاء, widget: string, required: false }
           - { name: testimonialsSub, label: 'وصف آراء العملاء (أمثلة تجريبية: استبدلها بآراء حقيقية)', widget: string, required: false }
@@ -141,6 +147,7 @@ collections:
           - { name: contactTitle, label: عنوان صفحة التواصل, widget: string }
           - { name: closingTitle, label: عنوان الختام, widget: string }
           - { name: closingText, label: نص الختام, widget: text }
+          - { name: closingBtn, label: نص زر الختام (اتركه فارغاً لإخفائه), widget: string, required: false }
           - label: شرائح الصفحة الرئيسية (تتقلب تلقائياً)
             name: slides
             widget: list
