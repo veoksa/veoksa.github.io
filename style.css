@@ -569,3 +569,4 @@ body.lb-open{overflow:hidden}
 [data-theme=dark][data-tpl=premium] .cta{background:linear-gradient(135deg,#0b1b4d,#1f3fd0 60%,#7a3cf0)}
 [data-theme=dark][data-tpl=premium] .tag{background:#1a2750;color:#8fb0ff}
 [data-theme=dark][data-tpl=premium] .sl-btn{background:var(--dk-card);color:#fff}
+[data-tpl=premium] .hero-pm .chip{max-width:100%;white-space:normal;line-height:1.5;font-size:13px}
