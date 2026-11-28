@@ -22,6 +22,7 @@ collections:
               - { label: Cairo (مجاني), value: cairo }
               - { label: تجوال (Tajawal، مجاني), value: tajawal }
               - { label: المراعي (Almarai، مجاني), value: almarai }
+              - { label: 'نظام VEO (الافتراضي): Alexandria للعناوين + IBM Plex للنصوص + Inter للإنجليزي والأرقام', value: veo }
               - { label: IBM Plex Sans Arabic (مجاني), value: plex }
               - { label: نوتو كوفي (Noto Kufi Arabic، مجاني), value: kufi }
           - { name: logo, label: الشعار (ارفع صورة), widget: image, required: false }
