@@ -2,7 +2,7 @@
   "fontChoice": "gess",
   "logo": "images/logo-ag.png",
   "logoPosition": "right",
-  "template": "bold",
+  "template": "classic",
   "useCustomColor": true,
   "customColor": "#0e8f8a",
   "brand": "وفاد",
