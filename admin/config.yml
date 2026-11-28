@@ -23,6 +23,10 @@ collections:
               - { label: ثمانية (Thmanyah) مع Vesterbro للحروف اللاتينية, value: thmanyah }
               - { label: TRY Vesterbro, value: vesterbro }
               - { label: GE SS Two, value: gess }
+          - { name: logo, label: الشعار (ارفع صورة), widget: image, required: false }
+          - { name: logoPosition, label: مكان الشعار والاسم, widget: select, default: right, options: [{ label: يمين, value: right }, { label: وسط, value: center }, { label: يسار, value: left }] }
+          - { name: theme, label: لون الموقع (ثيم جاهز), widget: select, default: teal, options: [{ label: أزرق وتركوازي (الحالي), value: teal }, { label: كريمي وذهبي, value: cream }, { label: أخضر, value: green }, { label: بنفسجي, value: purple }, { label: داكن, value: dark }, { label: لون مخصص (اختره في الحقل التالي), value: custom }] }
+          - { name: customColor, label: اللون المخصص (يعمل فقط مع اختيار لون مخصص), widget: color, required: false }
           - { name: brand, label: الاسم, widget: string }
           - { name: tagline, label: الوصف القصير, widget: string }
           - { name: heroTitle, label: العنوان الرئيسي, widget: string }
