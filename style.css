@@ -355,3 +355,5 @@ body{overflow-x:clip}
 .cta h2,[data-tpl=veo] .cta h2{color:#fff}
 .cta .lead{color:#dbe6ff}
 .step>div>p:only-child{font-size:16px!important;color:var(--ink)!important;margin:0!important;line-height:1.7!important}
+
+@media(min-width:768px){.steps.why{grid-template-columns:repeat(3,1fr)}}
