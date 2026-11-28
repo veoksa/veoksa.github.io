@@ -180,6 +180,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     body = heroPM + aboutPM + svcPM + worksPM + whyPM + stPM + testiPM + formPM + faqPM;
   }
   document.getElementById('app').innerHTML = head + body + foot;
+  if (d.assistantOn !== false && (page === 'index' || page === 'services' || page === 'works' || page === 'about' || page === 'contact')) { const sc = document.createElement('script'); sc.src = 'assistant.js?v=20261129g'; sc.onload = () => window.VeoAssist && window.VeoAssist(d, wa); document.body.appendChild(sc); }
   document.querySelectorAll('.gal').forEach((gl) => { const sc = gl.closest('section'); if (sc) sc.querySelectorAll('h2,.sub').forEach((x, k) => { x.classList.add('rv'); x.style.transitionDelay = (k * 120) + 'ms'; }); const gf = gl.querySelector('.gal-f'); if (gf) { gf.classList.add('rv'); gf.style.transitionDelay = '240ms'; } gl.querySelectorAll('.wk').forEach((w, k) => { w.classList.add('rv'); w.style.transitionDelay = (320 + (k % 2) * 90) + 'ms'; }); });
   if ('IntersectionObserver' in window) { const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 }); document.querySelectorAll('.rv').forEach((x) => io.observe(x)); } else document.querySelectorAll('.rv').forEach((x) => x.classList.add('in'));
   document.querySelectorAll('.work video').forEach((v) => { v.setAttribute('preload', 'none'); });
