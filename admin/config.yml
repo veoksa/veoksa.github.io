@@ -67,6 +67,26 @@ collections:
               - { name: note, label: وصف قصير, widget: string }
               - { name: image, label: صورة العمل, widget: image, required: false }
               - { name: video, label: فيديو (اختياري), widget: file, required: false }
+          - { name: aboutTitle, label: 'من نحن: العنوان', widget: string, required: false }
+          - { name: aboutIntro, label: 'من نحن: التعريف', widget: text, required: false }
+          - { name: aboutGoalsTitle, label: 'من نحن: عنوان الأهداف', widget: string, required: false }
+          - label: 'من نحن: الأهداف'
+            name: aboutGoals
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: الوصف, widget: text }
+          - { name: aboutValuesTitle, label: 'من نحن: عنوان لماذا نحن', widget: string, required: false }
+          - label: 'من نحن: لماذا نحن'
+            name: aboutValues
+            widget: list
+            required: false
+            fields:
+              - { name: title, label: العنوان, widget: string }
+              - { name: text, label: الوصف, widget: text }
+          - { name: orderBtnText, label: نص زر طلب الخدمة, widget: string, required: false }
+          - { name: orderMsg, label: 'رسالة الواتساب عند طلب الخدمة (اكتب {service} مكان اسم الخدمة)', widget: string, required: false }
           - { name: contactTitle, label: عنوان صفحة التواصل, widget: string }
           - { name: closingTitle, label: عنوان الختام, widget: string }
           - { name: closingText, label: نص الختام, widget: text }
