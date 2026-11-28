@@ -1,79 +1,15 @@
 {
-  "fontChoice": "cairo",
-  "logo": "images/logo-veo.png",
-  "logoDark": "images/logo-veo-light.png",
-  "logoOnly": false,
-  "logoPosition": "right",
-  "template": "veo",
-  "useCustomColor": false,
-  "customColor": "#0e8f8a",
   "brand": "VEO",
   "tagline": "حلول رقمية",
   "heroTitle": "كل خدماتك الرقمية في مكان واحد!",
   "heroText": "نقدم لك حلولاً متكاملة لتطوير مشروعك وتعزيز حضورك الرقمي.",
   "cta": "تواصل معنا",
+  "contactHandle": "@aslam19980",
+  "contactNote": "فيسبوك: أسلم جعماني",
+  "closingTitle": "تواصل معنا وابدأ تطوير مشروعك اليوم!",
+  "closingText": "هدفنا أن ننقل مشروعك إلى مستوى أفضل، ونصنع لك حضوراً رقمياً يليق بطموحاتك.",
   "servicesTitle": "خدماتنا",
   "servicesSub": "حلول متكاملة لتطوير مشروعك وتعزيز حضورك الرقمي.",
-  "categories": [
-    {
-      "title": "التقنية",
-      "text": "حلول تقنية لمشروعك: متجر وتطبيق مرتبطان بأنظمتك.",
-      "services": [
-        {
-          "title": "إنشاء وتصميم المتاجر الإلكترونية",
-          "text": "متجر إلكتروني مرتب وسهل الاستخدام لعرض منتجاتك واستقبال طلباتك.",
-          "price": ""
-        },
-        {
-          "title": "تصميم التطبيقات وربطها بالأنظمة",
-          "text": "تطبيق بواجهة واضحة، مربوط بأنظمتك ليعمل مع باقي أدواتك.",
-          "price": ""
-        }
-      ]
-    },
-    {
-      "title": "التسويق والنمو",
-      "text": "نزيد انتشار حسابك ونشغّل حملاتك ونبني علامتك.",
-      "services": [
-        {
-          "title": "تعزيز الحسابات وزيادة الانتشار",
-          "text": "خطة لزيادة ظهور حسابك ووصوله لجمهور أوسع.",
-          "price": ""
-        },
-        {
-          "title": "إدارة الحسابات التجارية",
-          "text": "إدارة حساباتك ونشر المحتوى والرد بشكل منتظم.",
-          "price": ""
-        },
-        {
-          "title": "إعداد وتنفيذ الحملات الإعلانية",
-          "text": "إعداد حملات إعلانية موجهة وتنفيذها ومتابعتها.",
-          "price": ""
-        },
-        {
-          "title": "التسويق الرقمي وتطوير العلامات التجارية",
-          "text": "تسويق رقمي يساعد على بناء علامتك وتعريف الناس بها.",
-          "price": ""
-        }
-      ]
-    },
-    {
-      "title": "التصميم والمونتاج",
-      "text": "هوية ومحتوى مرئي ومسموع يليق بمشروعك.",
-      "services": [
-        {
-          "title": "التصميم الجرافيكي والمونتاج",
-          "text": "تصاميم ومقاطع فيديو بمظهر احترافي تناسب علامتك.",
-          "price": ""
-        },
-        {
-          "title": "التعليق الصوتي الاحترافي",
-          "text": "تعليق صوتي واضح لمقاطعك وإعلاناتك.",
-          "price": ""
-        }
-      ]
-    }
-  ],
   "faqs": [
     {
       "q": "وش نوع الخدمات اللي تقدمونها؟",
@@ -138,6 +74,101 @@
       "video": "videos/work-6.mp4"
     }
   ],
+  "contactTitle": "تواصل معنا",
+  "categories": [
+    {
+      "title": "التقنية",
+      "text": "حلول تقنية لمشروعك: متجر وتطبيق مرتبطان بأنظمتك.",
+      "services": [
+        {
+          "title": "إنشاء وتصميم المتاجر الإلكترونية",
+          "text": "متجر إلكتروني مرتب وسهل الاستخدام لعرض منتجاتك واستقبال طلباتك.",
+          "price": ""
+        },
+        {
+          "title": "تصميم التطبيقات وربطها بالأنظمة",
+          "text": "تطبيق بواجهة واضحة، مربوط بأنظمتك ليعمل مع باقي أدواتك.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "title": "التسويق والنمو",
+      "text": "نزيد انتشار حسابك ونشغّل حملاتك ونبني علامتك.",
+      "services": [
+        {
+          "title": "تعزيز الحسابات وزيادة الانتشار",
+          "text": "خطة لزيادة ظهور حسابك ووصوله لجمهور أوسع.",
+          "price": ""
+        },
+        {
+          "title": "إدارة الحسابات التجارية",
+          "text": "إدارة حساباتك ونشر المحتوى والرد بشكل منتظم.",
+          "price": ""
+        },
+        {
+          "title": "إعداد وتنفيذ الحملات الإعلانية",
+          "text": "إعداد حملات إعلانية موجهة وتنفيذها ومتابعتها.",
+          "price": ""
+        },
+        {
+          "title": "التسويق الرقمي وتطوير العلامات التجارية",
+          "text": "تسويق رقمي يساعد على بناء علامتك وتعريف الناس بها.",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "title": "التصميم والمونتاج",
+      "text": "هوية ومحتوى مرئي ومسموع يليق بمشروعك.",
+      "services": [
+        {
+          "title": "التصميم الجرافيكي والمونتاج",
+          "text": "تصاميم ومقاطع فيديو بمظهر احترافي تناسب علامتك.",
+          "price": ""
+        },
+        {
+          "title": "التعليق الصوتي الاحترافي",
+          "text": "تعليق صوتي واضح لمقاطعك وإعلاناتك.",
+          "price": ""
+        }
+      ]
+    }
+  ],
+  "fontChoice": "plex",
+  "contactPhone": "966509934635",
+  "contactTelegram": "zxcvb20301",
+  "slides": [
+    {
+      "title": "كل خدماتك الرقمية في مكان واحد!",
+      "text": "نقدم لك حلولاً متكاملة لتطوير مشروعك وتعزيز حضورك الرقمي.",
+      "button": "تواصل معنا",
+      "link": "contact.html"
+    },
+    {
+      "title": "خدمات تقنية وتسويقية وتصميم",
+      "text": "متجر وتطبيق مرتبطان بأنظمتك، وحملات ونمو، وتصاميم ومونتاج في مكان واحد.",
+      "button": "شوف الخدمات",
+      "link": "services.html"
+    },
+    {
+      "title": "أعمال تتكلم عنا",
+      "text": "ريلز وأغلفة وفيديوهات صنعناها بنفس الجودة اللي تنتظرها.",
+      "button": "شوف الأعمال",
+      "link": "works.html"
+    }
+  ],
+  "contactFacebook": "https://www.facebook.com/share/1CJ49iuc7i/",
+  "contactX": "https://x.com/ASLAM_020",
+  "contactInstagram": "https://www.instagram.com/aslam.gamani",
+  "contactYoutube": "https://youtube.com/@studionagham_sn",
+  "contactTiktok": "https://www.tiktok.com/@aslam.gamani.12",
+  "contactSnapchat": "https://www.snapchat.com/add/aslamz_804",
+  "logo": "images/logo-veo.png",
+  "logoPosition": "right",
+  "customColor": "#0e8f8a",
+  "template": "bold",
+  "useCustomColor": false,
   "aboutTitle": "من نحن",
   "aboutIntro": "فيو VEO استوديو يجمع التصميم والمونتاج والتسويق الرقمي في مكان واحد. نساعد أصحاب المشاريع على الظهور بصورة مرتبة وجذابة، ونبني لهم حضوراً رقمياً واضحاً يخدم أهدافهم.",
   "aboutGoalsTitle": "أهدافنا",
@@ -178,6 +209,8 @@
       "text": "تتواصل معنا مباشرة عبر واتساب وتيليجرام."
     }
   ],
+  "orderBtnText": "اطلب الخدمة الآن",
+  "orderMsg": "السلام عليكم، أرغب بطلب خدمة: {service}",
   "tickerOn": true,
   "tickerLabel": "جديد",
   "tickerItems": [
@@ -196,9 +229,9 @@
   ],
   "priceLabel": "يبدأ من",
   "priceNote": "السعر حسب طلبك",
+  "sectionsOn": true,
   "numbersOn": true,
   "numbersTitle": "إنجازاتنا",
-  "numbersSub": "خدمات قدمناها لعملائنا.",
   "numbers": [
     {
       "value": "+1500",
@@ -277,40 +310,7 @@
   "formTitle": "اطلب خدمتك الآن",
   "formSub": "املأ البيانات وسنفتح لك واتساب برسالة جاهزة.",
   "formMsg": "السلام عليكم، أنا {name}.\nأرغب بطلب: {service}\n{budget}{details}",
-  "orderBtnText": "اطلب الخدمة الآن",
-  "orderMsg": "السلام عليكم، أرغب بطلب خدمة: {service}",
-  "contactTitle": "تواصل معنا",
-  "closingTitle": "تواصل معنا وابدأ تطوير مشروعك اليوم!",
-  "closingText": "هدفنا أن ننقل مشروعك إلى مستوى أفضل، ونصنع لك حضوراً رقمياً يليق بطموحاتك.",
-  "slides": [
-    {
-      "title": "كل خدماتك الرقمية في مكان واحد!",
-      "text": "نقدم لك حلولاً متكاملة لتطوير مشروعك وتعزيز حضورك الرقمي.",
-      "button": "تواصل معنا",
-      "link": "contact.html"
-    },
-    {
-      "title": "خدمات تقنية وتسويقية وتصميم",
-      "text": "متجر وتطبيق مرتبطان بأنظمتك، وحملات ونمو، وتصاميم ومونتاج في مكان واحد.",
-      "button": "شوف الخدمات",
-      "link": "services.html"
-    },
-    {
-      "title": "أعمال تتكلم عنا",
-      "text": "ريلز وأغلفة وفيديوهات صنعناها بنفس الجودة اللي تنتظرها.",
-      "button": "شوف الأعمال",
-      "link": "works.html"
-    }
-  ],
-  "contactPhone": "966509934635",
-  "contactFacebook": "https://www.facebook.com/share/1CJ49iuc7i/",
-  "contactSnapchat": "https://www.snapchat.com/add/aslamz_804",
-  "contactTiktok": "https://www.tiktok.com/@aslam.gamani.12",
-  "contactYoutube": "https://youtube.com/@studionagham_sn",
-  "contactInstagram": "https://www.instagram.com/aslam.gamani",
-  "contactX": "https://x.com/ASLAM_020",
-  "contactTelegram": "zxcvb20301",
-  "contactHandle": "@aslam19980",
-  "contactNote": "فيسبوك: أسلم جعماني",
-  "sectionsOn": true
+  "numbersSub": "خدمات قدمناها لعملائنا.",
+  "logoDark": "images/logo-veo-light.png",
+  "logoOnly": true
 }
