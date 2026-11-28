@@ -246,3 +246,37 @@ footer.ft .soc a svg{width:22px;height:22px}
 body{overflow-x:clip}
 [data-tpl=bold] .nav-in{flex-wrap:nowrap}
 @media(max-width:700px){[data-tpl=bold] .logo{font-size:16px;gap:6px}[data-tpl=bold] .logo-img{height:34px}[data-tpl=bold] .nav-in .btn.sm{padding:0 14px;font-size:13px}[data-tpl=bold] .nav-in{gap:8px}}
+
+/* new sections */
+.price{margin-top:10px;font-size:14px;color:var(--mut)}.price b{color:var(--c2);font-size:17px}
+.rows .row .price{margin-top:4px}
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+@media(min-width:768px){.nums{grid-template-columns:repeat(4,1fr)}}
+.num-box{text-align:center;padding:22px 10px;border-radius:var(--rc,20px);background:var(--card,#fff);border:1px solid var(--line)}
+.num-box b{display:block;font-size:clamp(30px,6vw,44px);line-height:1.2;color:var(--c2)}.num-box span{color:var(--mut);font-size:14px}
+.steps{display:grid;gap:14px;margin-top:22px;counter-reset:s}
+@media(min-width:768px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{display:flex;gap:12px;align-items:flex-start;padding:18px;border-radius:var(--rc,20px);background:var(--card,#fff);border:1px solid var(--line)}
+.step h3{margin:0 0 4px;font-size:17px;color:var(--c1)}.step p{margin:0;color:var(--mut);font-size:14px}
+.testi{margin:0;padding:26px 24px;border-radius:var(--rc,20px);background:var(--card,#fff);border:1px solid var(--line);text-align:center}
+.testi p{margin:0 0 14px;font-size:17px;line-height:1.9;color:var(--ink)}.testi p::before{content:"“ ";color:var(--c2)}.testi p::after{content:" ”";color:var(--c2)}
+.tq-by b{display:block;color:var(--c1)}.tq-by span{color:var(--mut);font-size:13px}
+.testi-sl .sl-slide{padding:0 50px;max-width:680px;margin:0 auto}.testi-sl .sl-btn{background:var(--c1);color:var(--bg,#fff)}
+.oform{max-width:640px;margin:22px auto 0;display:grid;gap:14px;padding:22px;border-radius:var(--rc,20px);background:var(--card,#fff);border:1px solid var(--line)}
+.oform label{display:grid;gap:6px;font-weight:600;color:var(--c1);font-size:14px}
+.oform input,.oform select,.oform textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg,#fff);color:var(--ink);width:100%}
+.oform input:focus,.oform select:focus,.oform textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.oform .btn{width:100%;border:0;cursor:pointer;font:inherit;font-weight:700}
+/* per template */
+[data-tpl=classic] .nums-sec{background:var(--hero-a);color:#fff}[data-tpl=classic] .nums-sec h2{color:#fff}[data-tpl=classic] .nums-sec .sub{color:#c7d8f2}
+[data-tpl=classic] .nums-sec .num-box{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}[data-tpl=classic] .nums-sec .num-box b{color:#fff}[data-tpl=classic] .nums-sec .num-box span{color:#c7d8f2}
+[data-tpl=elegant] .num-box{border:0;border-top:3px solid var(--accent);border-radius:0;background:var(--c3)}
+[data-tpl=elegant] .steps{grid-template-columns:1fr;gap:0;border-inline-start:2px solid var(--line);margin-inline-start:16px}
+[data-tpl=elegant] .step{border:0;border-radius:0;background:transparent;padding:14px 22px 14px 0;position:relative}
+[data-tpl=elegant] .step .num{margin-inline-start:-17px;flex:0 0 auto;background:var(--accent);color:var(--btn-ink)}
+[data-tpl=elegant] .testi{border-radius:10px;border-top:3px solid var(--accent)}
+[data-tpl=bold] .num-box{background:linear-gradient(160deg,var(--card),color-mix(in srgb,var(--accent) 14%,var(--card)));box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+[data-tpl=bold] .num-box b{color:var(--accent)}
+[data-tpl=bold] .step{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 14%,transparent)}
+[data-tpl=bold] .testi{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
+[data-tpl=bold] .oform input,[data-tpl=bold] .oform select,[data-tpl=bold] .oform textarea{background:#0a0c10}
