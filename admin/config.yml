@@ -118,9 +118,9 @@ collections:
             fields:
               - { name: title, label: العنوان, widget: string }
               - { name: text, label: الوصف, widget: text }
-          - { name: testimonialsOn, label: إظهار آراء العملاء, widget: boolean, default: true, required: false }
+          - { name: testimonialsOn, label: 'إظهار آراء العملاء (تنبيه: الآراء الحالية أمثلة تجريبية بأسماء خليجية، لازم تستبدلها بآراء عملائك الحقيقيين قبل نشر الموقع والترويج له)', widget: boolean, default: true, required: false }
           - { name: testimonialsTitle, label: عنوان آراء العملاء, widget: string, required: false }
-          - { name: testimonialsSub, label: وصف آراء العملاء, widget: string, required: false }
+          - { name: testimonialsSub, label: 'وصف آراء العملاء (أمثلة تجريبية: استبدلها بآراء حقيقية)', widget: string, required: false }
           - label: آراء العملاء
             name: testimonials
             widget: list
