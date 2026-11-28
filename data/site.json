@@ -1,64 +1,15 @@
 {
-  "fontChoice": "gess",
   "brand": "أسلم جعماني",
   "tagline": "حلول رقمية متكاملة",
   "heroTitle": "كل خدماتك الرقمية في مكان واحد!",
   "heroText": "نقدم لك حلولاً متكاملة لتطوير مشروعك وتعزيز حضورك الرقمي.",
   "cta": "تواصل معنا",
+  "contactHandle": "@aslam19980",
+  "contactNote": "فيسبوك: أسلم جعماني",
+  "closingTitle": "تواصل معنا وابدأ تطوير مشروعك اليوم!",
+  "closingText": "هدفنا أن ننقل مشروعك إلى مستوى أفضل، ونصنع لك حضوراً رقمياً يليق بطموحاتك.",
   "servicesTitle": "خدماتنا",
   "servicesSub": "حلول متكاملة لتطوير مشروعك وتعزيز حضورك الرقمي.",
-  "categories": [
-    {
-      "title": "التقنية",
-      "text": "حلول تقنية لمشروعك: متجر وتطبيق مرتبطان بأنظمتك.",
-      "services": [
-        {
-          "title": "إنشاء وتصميم المتاجر الإلكترونية",
-          "text": ""
-        },
-        {
-          "title": "تصميم التطبيقات وربطها بالأنظمة",
-          "text": ""
-        }
-      ]
-    },
-    {
-      "title": "التسويق والنمو",
-      "text": "نزيد انتشار حسابك ونشغّل حملاتك ونبني علامتك.",
-      "services": [
-        {
-          "title": "تعزيز الحسابات وزيادة الانتشار",
-          "text": ""
-        },
-        {
-          "title": "إدارة الحسابات التجارية",
-          "text": ""
-        },
-        {
-          "title": "إعداد وتنفيذ الحملات الإعلانية",
-          "text": ""
-        },
-        {
-          "title": "التسويق الرقمي وتطوير العلامات التجارية",
-          "text": ""
-        }
-      ]
-    },
-    {
-      "title": "التصميم والمونتاج",
-      "text": "هوية ومحتوى مرئي ومسموع يليق بمشروعك.",
-      "services": [
-        {
-          "title": "التصميم الجرافيكي والمونتاج",
-          "text": ""
-        },
-        {
-          "title": "التعليق الصوتي الاحترافي",
-          "text": ""
-        }
-      ]
-    }
-  ],
   "faqs": [
     {
       "q": "وش نوع الخدمات اللي تقدمونها؟",
@@ -124,8 +75,53 @@
     }
   ],
   "contactTitle": "تواصل معنا",
-  "closingTitle": "تواصل معنا وابدأ تطوير مشروعك اليوم!",
-  "closingText": "هدفنا أن ننقل مشروعك إلى مستوى أفضل، ونصنع لك حضوراً رقمياً يليق بطموحاتك.",
+  "categories": [
+    {
+      "title": "التقنية",
+      "text": "حلول تقنية لمشروعك: متجر وتطبيق مرتبطان بأنظمتك.",
+      "services": [
+        {
+          "title": "إنشاء وتصميم المتاجر الإلكترونية"
+        },
+        {
+          "title": "تصميم التطبيقات وربطها بالأنظمة"
+        }
+      ]
+    },
+    {
+      "title": "التسويق والنمو",
+      "text": "نزيد انتشار حسابك ونشغّل حملاتك ونبني علامتك.",
+      "services": [
+        {
+          "title": "تعزيز الحسابات وزيادة الانتشار"
+        },
+        {
+          "title": "إدارة الحسابات التجارية"
+        },
+        {
+          "title": "إعداد وتنفيذ الحملات الإعلانية"
+        },
+        {
+          "title": "التسويق الرقمي وتطوير العلامات التجارية"
+        }
+      ]
+    },
+    {
+      "title": "التصميم والمونتاج",
+      "text": "هوية ومحتوى مرئي ومسموع يليق بمشروعك.",
+      "services": [
+        {
+          "title": "التصميم الجرافيكي والمونتاج"
+        },
+        {
+          "title": "التعليق الصوتي الاحترافي"
+        }
+      ]
+    }
+  ],
+  "fontChoice": "cairo",
+  "contactPhone": "966509934635",
+  "contactTelegram": "zxcvb20301",
   "slides": [
     {
       "title": "كل خدماتك الرقمية في مكان واحد!",
@@ -146,13 +142,10 @@
       "link": "works.html"
     }
   ],
-  "contactPhone": "966509934635",
   "contactFacebook": "https://www.facebook.com/share/1CJ49iuc7i/",
-  "contactTiktok": "https://www.tiktok.com/@aslam.gamani.12",
-  "contactYoutube": "https://youtube.com/@studionagham_sn",
-  "contactInstagram": "https://www.instagram.com/aslam.gamani",
   "contactX": "https://x.com/ASLAM_020",
-  "contactTelegram": "zxcvb20301",
-  "contactHandle": "@aslam19980",
-  "contactNote": "فيسبوك: أسلم جعماني"
+  "contactInstagram": "https://www.instagram.com/aslam.gamani",
+  "contactYoutube": "https://youtube.com/@studionagham_sn",
+  "contactTiktok": "https://www.tiktok.com/@aslam.gamani.12",
+  "contactSnapchat": "https://www.snapchat.com/add/aslamz_804"
 }
