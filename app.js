@@ -7,6 +7,25 @@ const FONTS = {
   vesterbro: "'Vesterbro','Thmanyah','Cairo',serif",
   gess: "'GE SS Two','Cairo',sans-serif",
 };
+const mix = (a, b, t) => { const h = (x) => [1, 3, 5].map((i) => parseInt(x.slice(i, i + 2), 16)); const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+const THEMES = {
+  teal: {},
+  cream: { '--c1': '#4a3418', '--c2': '#a8741a', '--accent': '#c9972b', '--c3': '#f6efe0', '--ink': '#2b2218', '--mut': '#6b5d4a', '--line': '#e6dcc6', '--hero-a': '#4a3418', '--hero-b': '#8a6a2e', '--bg': '#fffaf0', '--card': '#fffdf7' },
+  green: { '--c1': '#12372a', '--c2': '#2e8b57', '--accent': '#e0b44c', '--c3': '#eef6f0', '--ink': '#14281f', '--mut': '#506a5c', '--line': '#d6e6dc', '--hero-a': '#12372a', '--hero-b': '#2e8b57' },
+  purple: { '--c1': '#2d1b4e', '--c2': '#7c4dcc', '--accent': '#f0b429', '--c3': '#f3eefb', '--ink': '#21172f', '--mut': '#5f5473', '--line': '#e2d9f1', '--hero-a': '#2d1b4e', '--hero-b': '#6a3fb8' },
+  dark: { '--c1': '#e8eef5', '--c2': '#3cc3bb', '--accent': '#d4a24c', '--c3': '#1b2733', '--ink': '#dbe5ee', '--mut': '#9fb1c0', '--line': '#2a3a4a', '--hero-a': '#0a1522', '--hero-b': '#0d3b43', '--bg': '#0f1720', '--card': '#17222e' }
+};
+const applyTheme = (d) => {
+  const r = document.documentElement, name = d.theme || 'teal';
+  let t = THEMES[name] || {};
+  if (name === 'custom' && /^#[0-9a-fA-F]{6}$/.test(d.customColor || '')) {
+    const m = d.customColor;
+    t = { '--c1': mix(m, '#000000', 0.62), '--c2': m, '--c3': mix(m, '#ffffff', 0.92), '--line': mix(m, '#ffffff', 0.82), '--hero-a': mix(m, '#000000', 0.62), '--hero-b': m };
+  }
+  ['--c1', '--c2', '--accent', '--c3', '--ink', '--mut', '--line', '--hero-a', '--hero-b', '--bg', '--card'].forEach((k) => r.style.removeProperty(k));
+  Object.entries(t).forEach(([k, v]) => r.style.setProperty(k, v));
+  r.dataset.theme = name;
+};
 const applyFont = (d) => document.documentElement.style.setProperty('--font', FONTS[d.fontChoice] || FONTS.cairo);
 const ICO = {
   sc: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12.2 2c2.6 0 4.6 1.9 4.6 4.7v2.1c.3.1.6.2 1 .1.4-.1.8.1.9.5.1.4-.2.7-.5.9-.4.2-1 .3-1.3.6-.1.2 0 .5.1.7.6 1.3 1.6 2.3 3 2.8.3.1.4.3.3.6-.2.5-1.2.7-1.7.8-.2.3-.1.9-.5 1.1-.5.2-1.2-.1-2 .1-1 .3-1.7 1.8-3.9 1.8s-2.9-1.5-3.9-1.8c-.8-.2-1.5.1-2-.1-.4-.2-.3-.8-.5-1.1-.5-.1-1.5-.3-1.7-.8-.1-.3 0-.5.3-.6 1.4-.5 2.4-1.5 3-2.8.1-.2.2-.5.1-.7-.3-.3-.9-.4-1.3-.6-.3-.2-.6-.5-.5-.9.1-.4.5-.6.9-.5.4.1.7 0 1-.1V6.7C7.5 3.900 9.600 2 12.200 2z"/></svg>',
@@ -32,13 +51,18 @@ const initSliders = () => document.querySelectorAll('.slider').forEach((el) => {
 });
 fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   applyFont(d);
+  applyTheme(d);
   const ph = String(d.contactPhone || '').replace(/\D/g, '');
   const phShown = ph ? '+' + ph.replace(/^(\d{3})(\d{2})(\d{3})(\d{4})$/, '$1 $2 $3 $4') : '';
   const wa = ph ? `https://wa.me/${ph}` : 'https://www.facebook.com/aslam19980';
   const tg = String(d.contactTelegram || '').replace('@','');
-  const head = `<header class="nav"><div class="wrap nav-in"><a href="index.html" class="logo">${esc(d.brand)}</a>
-    <nav class="links">${NAV.map(([h, t, id]) => `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`).join('')}</nav>
-    ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a></div></header>`;
+  const lp = ['right','center','left'].includes(d.logoPosition) ? d.logoPosition : 'right';
+  const logoImg = d.logo ? `<img class="logo-img" src="${esc(d.logo)}" alt="${esc(d.brand)}">` : '';
+  const linksHtml = NAV.map(([h, t, id]) => `<a href="${h}"${id === page ? ' class="on"' : ''}>${t}</a>`).join('');
+  const head = `<header class="nav pos-${lp}"><div class="wrap nav-in"><a href="index.html" class="logo">${logoImg}<span>${esc(d.brand)}</span></a>
+    <nav class="links">${linksHtml}</nav>
+    ${socials(d, wa, tg)}<a class="btn sm" href="contact.html">${esc(d.cta)}</a><button class="burger" type="button" aria-label="القائمة" aria-expanded="false"><span></span><span></span><span></span></button></div></header>
+    <div class="drawer-bg"></div><aside class="drawer" aria-hidden="true"><button class="drawer-x" type="button" aria-label="إغلاق">×</button><div class="drawer-brand">${logoImg}<span>${esc(d.brand)}</span></div><nav>${linksHtml}</nav></aside>`;
   const foot = `<section class="cta"><div class="wrap"><h2>${esc(d.closingTitle)}</h2><p class="lead">${esc(d.closingText)}</p></div></section><footer>${socials(d, wa, tg)}<div>© ${esc(d.brand)}. جميع الحقوق محفوظة.</div></footer><a class="wa-float" href="${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ICO.wa}</a>`;
   const services = d.categories.map((c, ci) => `<div class="catblock" id="cat-${ci + 1}"><h3 class="cat-h">${esc(c.title)}</h3><p class="cat-p">${esc(c.text)}</p>
     <div class="grid g3">${c.services.map((s, i) => `<div class="card"><span class="num">${i + 1}</span><h3>${esc(s.title)}</h3>${s.text ? `<p>${esc(s.text)}</p>` : ''}</div>`).join('')}</div></div>`).join('');
@@ -58,5 +82,11 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   else if (page === 'works') body = sec('tint', d.worksTitle, d.worksSub, d.works.length ? slider('work-sl', d.works.map(workCard)) + works : '<p class="sub" style="text-align:center">قريباً: نضيف هنا أعمالنا.</p>');
   else if (page === 'contact') body = sec('tint', d.contactTitle, d.closingText, `<div class="grid g3"><div class="card book"><h3>واتساب</h3><b><bdi>${esc(phShown)}</bdi></b><p><a class="btn" href="${wa}" target="_blank" rel="noopener">راسلنا على واتساب</a></p></div><div class="card book"><h3>تيليجرام</h3><b><bdi>@${esc(tg)}</bdi></b><p><a class="btn" href="https://t.me/${esc(tg)}" target="_blank" rel="noopener">راسلنا على تيليجرام</a></p></div><div class="card book"><h3>اتصال</h3><b><bdi>${esc(phShown)}</bdi></b><p><a class="btn" href="tel:+${ph}">اتصل الآن</a></p></div><div class="card book"><h3>فيسبوك</h3><b><bdi>${esc(d.contactHandle)}</bdi></b><p><a class="btn" href="${esc(d.contactFacebook || 'https://www.facebook.com/aslam19980')}" target="_blank" rel="noopener">صفحتنا</a></p></div></div>`) + sec('', 'الأسئلة الشائعة', '', faq);
   document.getElementById('app').innerHTML = head + body + foot;
+  const dr = document.querySelector('.drawer'), bg = document.querySelector('.drawer-bg'), bb = document.querySelector('.burger');
+  const setDr = (o) => { dr.classList.toggle('open', o); bg.classList.toggle('open', o); bb.setAttribute('aria-expanded', o); dr.setAttribute('aria-hidden', !o); };
+  bb.addEventListener('click', () => setDr(true));
+  bg.addEventListener('click', () => setDr(false));
+  dr.querySelector('.drawer-x').addEventListener('click', () => setDr(false));
+  dr.querySelectorAll('nav a').forEach((x) => x.addEventListener('click', () => setDr(false)));
   initSliders();
 });
