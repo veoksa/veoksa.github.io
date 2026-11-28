@@ -681,3 +681,21 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 [data-tpl=bold] .wk-t{color:var(--ink)}[data-tpl=bold] .wk-n{color:var(--mut)}
 [data-tpl=bold] .gal-f button{background:var(--card);color:var(--ink);border-color:var(--line)}
 [data-tpl=bold] .gal-f button.on{background:var(--accent);color:#fff;box-shadow:0 0 22px color-mix(in srgb,var(--accent) 55%,transparent)}
+
+/* ===== mobile: swipe rows (shorter pages) ===== */
+.sw-dots{display:none}
+@media(max-width:699px){
+.swipe{display:flex!important;flex-wrap:nowrap!important;gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:6px 16px 10px;margin-inline:-16px;scrollbar-width:none;touch-action:pan-x pan-y}
+.swipe::-webkit-scrollbar{display:none}
+.swipe>*{flex:0 0 76%!important;max-width:76%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0}
+.catsec .swipe{margin-inline:-4px;padding-inline:4px;scroll-padding-inline:4px}
+.catsec .swipe>*{flex-basis:84%!important;max-width:84%}
+.gal-g.swipe>.wk{flex-basis:62%!important;max-width:62%}
+.sw-dots{display:flex;justify-content:center;gap:7px;margin:2px 0 6px}
+.sw-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line,#cfd9ee);transition:width .3s,background-color .3s}
+.sw-dots button.on{width:22px;border-radius:6px;background:var(--accent,#2b8cff)}
+.sw-dots:empty{display:none}
+.path.swipe li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:18px 16px;margin:0;background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r-card,16px);box-shadow:var(--sh-1,none)}
+.path.swipe li::after{display:none!important}
+[data-theme=dark] .path.swipe li{background:var(--card,#141b33)}
+}
