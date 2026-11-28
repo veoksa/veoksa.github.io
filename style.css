@@ -70,3 +70,7 @@ footer .soc a{width:38px;height:38px}
 header .soc{display:flex!important;order:4;width:100%;justify-content:center;gap:8px;padding:2px 0 6px}
 header .soc a{width:34px;height:34px}
 }
+
+.wa-float{position:fixed;left:16px;bottom:18px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.wa-float svg{width:32px;height:32px}
+.wa-float:hover{background:#1ebe5b}
