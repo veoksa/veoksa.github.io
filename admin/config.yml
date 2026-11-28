@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: aslam19980/aslam19980.github.io
+  repo: veoksa/veoksa.github.io
   branch: main
 media_folder: images
 public_folder: images
