@@ -74,6 +74,7 @@ collections:
               - { name: button, label: نص الزر, widget: string }
               - { name: link, label: رابط الزر, widget: string }
           - { name: contactPhone, label: رقم الجوال بالصيغة الدولية بدون + (مثال 966509934635), widget: string }
+          - { name: contactFacebook, label: رابط صفحة فيسبوك الكامل, widget: string }
           - { name: contactTelegram, label: معرف تيليجرام بدون @, widget: string }
           - { name: contactHandle, label: حساب فيسبوك, widget: string }
           - { name: contactNote, label: ملاحظة التواصل, widget: string }
