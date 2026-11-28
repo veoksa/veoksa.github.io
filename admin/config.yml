@@ -23,6 +23,10 @@ collections:
               - { label: ثمانية (Thmanyah) مع Vesterbro للحروف اللاتينية, value: thmanyah }
               - { label: TRY Vesterbro, value: vesterbro }
               - { label: GE SS Two, value: gess }
+              - { label: تجوال (Tajawal، مجاني), value: tajawal }
+              - { label: المراعي (Almarai، مجاني), value: almarai }
+              - { label: IBM Plex Sans Arabic (مجاني), value: plex }
+              - { label: نوتو كوفي (Noto Kufi Arabic، مجاني), value: kufi }
           - { name: logo, label: الشعار (ارفع صورة), widget: image, required: false }
           - { name: logoDark, label: الشعار للخلفيات الداكنة (نسخة فاتحة), widget: image, required: false }
           - { name: logoOnly, label: إظهار الشعار فقط بدون اسم نصي بجانبه, widget: boolean, default: true, required: false }
