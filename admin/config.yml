@@ -25,7 +25,7 @@ collections:
               - { label: GE SS Two, value: gess }
           - { name: logo, label: الشعار (ارفع صورة), widget: image, required: false }
           - { name: logoPosition, label: مكان الشعار والاسم, widget: select, default: right, options: [{ label: يمين, value: right }, { label: وسط, value: center }, { label: يسار, value: left }] }
-          - { name: template, label: القالب (شكل الموقع كاملاً), widget: select, default: elegant, options: [{ label: '🟦🟩🟨 كلاسيك: أزرق وتركوازي، زوايا دائرية', value: classic }, { label: '🟫🟨⬜ أنيق: كريمي وذهبي، خطوط رفيعة وزوايا حادة', value: elegant }, { label: '⬛🟦🟩 عصري: داكن مع توهج تركوازي', value: bold }] }
+          - { name: template, label: القالب (تصميم الموقع كاملاً), widget: select, default: bold, options: [{ label: '⬛🟦 عصري: أسود وأزرق، هيدر عائم وتبويبات', value: bold }, { label: '🟦⬜ كلاسيك: أزرق داكن وأبيض، شريط أخبار وبطاقات', value: classic }, { label: '⬜🟦 أنيق: أبيض وسماوي، شعار في الوسط وقوائم', value: elegant }] }
           - { name: useCustomColor, label: استخدم لوني الخاص بدل ألوان القالب, widget: boolean, default: false, required: false }
           - { name: customColor, label: اللون الرئيسي الخاص (يعمل مع أي قالب عند تفعيل الخيار أعلاه), widget: color, default: '#0e8f8a', required: false }
           - { name: brand, label: الاسم, widget: string }
@@ -41,7 +41,6 @@ collections:
             fields:
               - { name: title, label: اسم القسم, widget: string }
               - { name: text, label: وصف القسم, widget: text }
-              - { name: color, label: لون القسم (اتركه فارغاً للون التلقائي), widget: color, required: false }
               - name: services
                 label: خدمات القسم
                 widget: list
@@ -86,6 +85,14 @@ collections:
             fields:
               - { name: title, label: العنوان, widget: string }
               - { name: text, label: الوصف, widget: text }
+          - { name: tickerOn, label: إظهار شريط الأخبار, widget: boolean, default: true, required: false }
+          - { name: tickerLabel, label: عنوان شريط الأخبار, widget: string, required: false }
+          - label: عناصر شريط الأخبار
+            name: tickerItems
+            widget: list
+            required: false
+            fields:
+              - { name: text, label: النص, widget: string }
           - { name: orderBtnText, label: نص زر طلب الخدمة, widget: string, required: false }
           - { name: orderMsg, label: 'رسالة الواتساب عند طلب الخدمة (اكتب {service} مكان اسم الخدمة)', widget: string, required: false }
           - { name: contactTitle, label: عنوان صفحة التواصل, widget: string }
