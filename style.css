@@ -836,3 +836,6 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 .ft-p .ft-grid .ft-col:last-child{grid-column:auto}
 .ft-p .ft-grid .ft-col:last-child nav{flex-direction:column;flex-wrap:nowrap;gap:10px}
 @media(min-width:700px){.ft-p .ft-grid{grid-template-columns:1.6fr 1fr 1fr}.ft-p .ft-grid .ft-brand{grid-column:auto}}
+
+/* dark mode: closing CTA stays dark (was light with white text on elegant/classic) */
+[data-theme=dark][data-tpl=elegant] .cta,[data-theme=dark][data-tpl=classic] .cta{background:#11151c;border-top:1px solid var(--line)}
