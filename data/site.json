@@ -193,6 +193,10 @@
             {
               "label": "صوت ريلز",
               "file": "images/voiceover-sample-3.mp3"
+            },
+            {
+              "label": "صوت إعلاني للسفريات",
+              "file": "images/voiceover-sample-4.mp3"
             }
           ]
         }
