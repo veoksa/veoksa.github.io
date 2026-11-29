@@ -6,7 +6,7 @@
   "defaultMode": "auto",
   "showModeBtn": true,
   "logoPosition": "right",
-  "template": "premium",
+  "template": "veo",
   "useCustomColor": false,
   "customColor": "",
   "brand": "VEO | فيو",
@@ -33,7 +33,11 @@
           ],
           "price": "",
           "image": "images/svc-online-stores.svg",
-          "imageAlt": "رسم توضيحي لخدمة إنشاء وتطوير المتاجر الإلكترونية"
+          "imageAlt": "رسم توضيحي لخدمة إنشاء وتطوير المتاجر الإلكترونية",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         },
         {
           "title": "تصميم وتطوير التطبيقات",
@@ -46,7 +50,11 @@
           ],
           "price": "",
           "image": "images/svc-app-development.svg",
-          "imageAlt": "رسم توضيحي لخدمة تصميم وتطوير التطبيقات"
+          "imageAlt": "رسم توضيحي لخدمة تصميم وتطوير التطبيقات",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         }
       ]
     },
@@ -67,7 +75,11 @@
           ],
           "price": "",
           "image": "images/svc-social-media-management.svg",
-          "imageAlt": "رسم توضيحي لخدمة إدارة حسابات التواصل الاجتماعي"
+          "imageAlt": "رسم توضيحي لخدمة إدارة حسابات التواصل الاجتماعي",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         },
         {
           "title": "الحملات الإعلانية والتسويق الرقمي",
@@ -81,7 +93,11 @@
           ],
           "price": "",
           "image": "images/svc-ad-campaigns.svg",
-          "imageAlt": "رسم توضيحي لخدمة الحملات الإعلانية والتسويق الرقمي"
+          "imageAlt": "رسم توضيحي لخدمة الحملات الإعلانية والتسويق الرقمي",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         },
         {
           "title": "تعزيز الحسابات والحضور الرقمي",
@@ -94,7 +110,11 @@
           ],
           "price": "",
           "image": "images/svc-account-growth.svg",
-          "imageAlt": "رسم توضيحي لخدمة تعزيز الحسابات والحضور الرقمي"
+          "imageAlt": "رسم توضيحي لخدمة تعزيز الحسابات والحضور الرقمي",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         }
       ]
     },
@@ -114,7 +134,11 @@
           ],
           "price": "",
           "image": "images/svc-ad-copywriting.svg",
-          "imageAlt": "رسم توضيحي لخدمة كتابة المحتوى الإعلاني والتسويقي"
+          "imageAlt": "رسم توضيحي لخدمة كتابة المحتوى الإعلاني والتسويقي",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         },
         {
           "title": "التصميم الجرافيكي والمونتاج",
@@ -128,7 +152,11 @@
           ],
           "price": "",
           "image": "images/svc-design-and-montage.svg",
-          "imageAlt": "رسم توضيحي لخدمة التصميم الجرافيكي والمونتاج"
+          "imageAlt": "رسم توضيحي لخدمة التصميم الجرافيكي والمونتاج",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         },
         {
           "title": "التعليق الصوتي",
@@ -140,7 +168,11 @@
           ],
           "price": "",
           "image": "images/svc-voiceover.svg",
-          "imageAlt": "رسم توضيحي لخدمة التعليق الصوتي"
+          "imageAlt": "رسم توضيحي لخدمة التعليق الصوتي",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         }
       ]
     },
@@ -160,7 +192,11 @@
           ],
           "price": "",
           "image": "images/svc-account-support.svg",
-          "imageAlt": "رسم توضيحي لخدمة دعم الحسابات ومعالجة القيود"
+          "imageAlt": "رسم توضيحي لخدمة دعم الحسابات ومعالجة القيود",
+          "intro": "",
+          "audience": "",
+          "seoTitle": "",
+          "seoDesc": ""
         }
       ]
     }
