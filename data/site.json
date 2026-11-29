@@ -183,15 +183,15 @@
           "seoDesc": "",
           "samples": [
             {
-              "label": "عينة ١ (لهجة سعودية نجدية)",
+              "label": "صوت سعودي نجدي",
               "file": "images/voiceover-sample.mp3"
             },
             {
-              "label": "عينة ٢",
+              "label": "صوت ٢",
               "file": "images/voiceover-sample-2.mp3"
             },
             {
-              "label": "عينة ٣",
+              "label": "صوت ٣",
               "file": "images/voiceover-sample-3.mp3"
             }
           ]
