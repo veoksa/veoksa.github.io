@@ -183,15 +183,15 @@
           "seoDesc": "",
           "samples": [
             {
-              "label": "صوت سعودي نجدي",
+              "label": "صوت إعلاني",
               "file": "images/voiceover-sample.mp3"
             },
             {
-              "label": "صوت ٢",
+              "label": "صوت تعريفي",
               "file": "images/voiceover-sample-2.mp3"
             },
             {
-              "label": "صوت ٣",
+              "label": "صوت ريلز",
               "file": "images/voiceover-sample-3.mp3"
             }
           ]
