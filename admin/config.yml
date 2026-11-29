@@ -59,6 +59,7 @@ collections:
                   - { name: image, label: صورة الخدمة (اختياري، تظهر في صفحة الخدمة. ارفع صورة حقيقية أنت تملك حقوقها), widget: image, required: false }
                   - { name: imageAlt, label: وصف الصورة (اختياري، لمحركات البحث وضعاف البصر), widget: string, required: false }
                   - { name: intro, label: مقدمة صفحة الخدمة (اختياري، تظهر أعلى صفحة الخدمة. اكتب معلومات حقيقية فقط), widget: text, required: false }
+                  - { name: body, label: وصف الخدمة (اختياري، فقرات تظهر تحت المقدمة في قسم عن الخدمة. اكتب معلومات حقيقية فقط), widget: text, required: false }
                   - { name: audience, label: لمن تناسب هذي الخدمة (اختياري، يظهر القسم فقط لو كتبته), widget: text, required: false }
                   - { name: seoTitle, label: عنوان صفحة الخدمة لمحركات البحث (اختياري), widget: string, required: false }
                   - { name: seoDesc, label: وصف صفحة الخدمة لمحركات البحث (اختياري), widget: text, required: false }
