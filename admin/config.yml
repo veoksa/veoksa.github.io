@@ -60,8 +60,13 @@ collections:
                   - { name: imageAlt, label: وصف الصورة (اختياري، لمحركات البحث وضعاف البصر), widget: string, required: false }
                   - { name: intro, label: مقدمة صفحة الخدمة (اختياري، تظهر أعلى صفحة الخدمة. اكتب معلومات حقيقية فقط), widget: text, required: false }
                   - { name: body, label: وصف الخدمة (اختياري، فقرات تظهر تحت المقدمة في قسم عن الخدمة. اكتب معلومات حقيقية فقط), widget: text, required: false }
-                  - { name: audio, label: عينة صوتية (اختياري، ملف mp3 خفيف. يظهر مشغل صوت في صفحة الخدمة), widget: file, required: false }
-                  - { name: audioLabel, label: عنوان العينة الصوتية (اختياري، الافتراضي استمع لعينة), widget: string, required: false }
+                  - name: samples
+                    label: عينات صوتية (اختياري، تظهر مشغلات صوت في صفحة الخدمة. ملفات mp3 خفيفة)
+                    widget: list
+                    required: false
+                    fields:
+                      - { name: label, label: عنوان العينة (مثلاً عينة ١), widget: string }
+                      - { name: file, label: ملف الصوت mp3, widget: file }
                   - { name: audience, label: لمن تناسب هذي الخدمة (اختياري، يظهر القسم فقط لو كتبته), widget: text, required: false }
                   - { name: seoTitle, label: عنوان صفحة الخدمة لمحركات البحث (اختياري), widget: string, required: false }
                   - { name: seoDesc, label: وصف صفحة الخدمة لمحركات البحث (اختياري), widget: text, required: false }
