@@ -929,3 +929,6 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 .au-wave{grid-column:1/-1;grid-row:2;height:16px;gap:2px;margin-top:5px}
 .au-bar{grid-column:1/-1;grid-row:3;height:3px;margin:4px 0 0}
 @media(max-width:420px){.au-card{padding:9px 12px;gap:10px}.au-play{width:40px;height:40px}}
+.au-card,.au-card *{font-family:var(--font)}
+.au-t{font-family:var(--font-h,var(--font));font-weight:500;font-size:15px}
+.au-time{font-family:var(--font);font-weight:400}
