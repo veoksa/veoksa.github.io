@@ -941,12 +941,12 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 .au-card.playing .au-wave i.on:nth-last-child(-n+8){animation:auP .9s ease-in-out infinite}
 .au-card.playing .au-wave i.on:nth-last-child(odd){animation-delay:.25s}
 @media(prefers-reduced-motion:reduce){.au-card.playing .au-wave i.on{animation:none}}
-/* services: horizontal swipe rows on phones */
+/* categories: swipe sideways, one per screen (phones) */
 @media(max-width:699px){
-  .svc-l:has(.sv-mini.has-img),.catblock .grid:has(.svc-c),.catblock .rows:has(.svc-r),.rows:has(.svc-r),.catsec .grid:has(.svc-c){display:flex!important;flex-direction:row!important;grid-template-columns:none!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:2px 2px 10px!important;margin-inline:0;min-width:0;scrollbar-width:none;list-style:none}
-  .svc-l:has(.sv-mini.has-img)::-webkit-scrollbar,.catblock .grid:has(.svc-c)::-webkit-scrollbar,.rows:has(.svc-r)::-webkit-scrollbar{display:none}
-  .svc-l:has(.sv-mini.has-img)>*,.catblock .grid:has(.svc-c)>*,.catblock .rows:has(.svc-r)>*,.rows:has(.svc-r)>*,.catsec .grid:has(.svc-c)>*{flex:0 0 80%!important;width:80%!important;max-width:80%!important;scroll-snap-align:start;scroll-snap-stop:always;margin:0!important;transform:none!important;opacity:1!important;min-width:0}
-  .catcard.pmc{min-width:0;overflow:hidden}.catcard.pmc>ul{min-width:0}
-  .catblock .grid:has(.svc-c) .svc-c,.rows .svc-r{display:flex;flex-direction:column;height:auto}
-  .svc-c .sv-b,.svc-r .rt{flex:1;display:flex;flex-direction:column}.svc-c .sv-more,.svc-r .sv-more{margin-top:auto}
+  .cat-track{display:flex;flex-direction:row;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:flex-start;transition:height .25s ease}
+  .cat-track::-webkit-scrollbar{display:none}
+  .cat-track>.catsec{flex:0 0 93%;width:93%;max-width:93%;min-width:0;margin-top:14px;scroll-snap-align:center;scroll-snap-stop:always;box-sizing:border-box}
+  .cat-nav a.on{background:linear-gradient(135deg,#1f5bff,#7a3cf0);color:#fff;border-color:transparent}
+  .cat-nav a.on b{background:#fff;color:#1f5bff}
 }
+@media(prefers-reduced-motion:reduce){.cat-track{transition:none}}
