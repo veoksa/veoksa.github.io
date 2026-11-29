@@ -209,7 +209,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     body = heroPM + aboutPM + svcPM + worksPM + whyPM + stPM + testiPM + formPM + faqPM;
   }
   document.getElementById('app').innerHTML = head + body + foot;
-  if (d.assistantOn !== false && (page === 'index' || page === 'services' || page === 'service' || page === 'works' || page === 'about' || page === 'contact')) { const sc = document.createElement('script'); sc.src = 'assistant.js?v=20261129v'; sc.onload = () => window.VeoAssist && window.VeoAssist(d, wa); document.body.appendChild(sc); }
+  if (d.assistantOn !== false && (page === 'index' || page === 'services' || page === 'service' || page === 'works' || page === 'about' || page === 'contact')) { const sc = document.createElement('script'); sc.src = 'assistant.js?v=20261129w'; sc.onload = () => window.VeoAssist && window.VeoAssist(d, wa); document.body.appendChild(sc); }
   const SW = ['.gal-g', '#services .grid', '#why .grid', '.catsec .grid'];
   const mq = window.matchMedia('(max-width: 699px)'), rm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll(SW.join(',')).forEach((c) => { c.classList.add('swipe'); const dots = document.createElement('div'); dots.className = 'sw-dots'; dots.setAttribute('aria-hidden', 'true'); c.after(dots);
