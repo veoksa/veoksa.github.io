@@ -783,3 +783,11 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 [data-tpl=bold] .proc li{border-width:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 14%,transparent)}
 @media(min-width:768px){[data-tpl=elegant] .proc li,[data-tpl=bold] .proc li{border:0;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.proc li{transition:none}}
+
+/* service image */
+.sv-hg{display:grid;gap:22px;align-items:center}
+.sv-img{margin:0;border-radius:var(--rc,20px);overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 34px rgba(20,40,110,.16);background:var(--card,#fff)}
+.sv-img img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+@media(min-width:768px){.sv-hg.has-img{grid-template-columns:1.1fr .9fr;gap:40px}}
+[data-theme=dark] .sv-img{box-shadow:0 14px 34px rgba(0,0,0,.45)}
+[data-tpl=elegant] .sv-img{border-radius:4px}

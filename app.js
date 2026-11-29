@@ -150,7 +150,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     const rel = [];
     c.services.forEach((x, k) => { if (k !== si) rel.push([ci, k, x]); });
     d.categories.forEach((cc, k) => { if (k !== ci) cc.services.forEach((x, j) => { if (rel.length < 5) rel.push([k, j, x]); }); });
-    const head = `<section class="sec tint sv-hero"><div class="wrap"><nav class="sv-bc" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><i>‹</i><a href="services.html">خدماتنا</a><i>‹</i><a href="services.html#cat-${ci + 1}">${esc(c.title)}</a></nav><span class="chip">${esc(c.title)}</span><h1>${esc(s.title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}${priceHtml(s)}<div class="sv-cta">${orderBtn(s.title)}<a class="btn ghost sm" href="services.html#cat-${ci + 1}">كل خدمات القسم</a></div></div></section>`;
+    const head = `<section class="sec tint sv-hero"><div class="wrap"><nav class="sv-bc" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><i>‹</i><a href="services.html">خدماتنا</a><i>‹</i><a href="services.html#cat-${ci + 1}">${esc(c.title)}</a></nav><div class="sv-hg${s.image ? ' has-img' : ''}"><div class="sv-tx"><span class="chip">${esc(c.title)}</span><h1>${esc(s.title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}${priceHtml(s)}<div class="sv-cta">${orderBtn(s.title)}<a class="btn ghost sm" href="services.html#cat-${ci + 1}">كل خدمات القسم</a></div></div>${s.image ? `<figure class="sv-img"><img src="${esc(s.image)}" alt="${esc(s.imageAlt || s.title)}" decoding="async"></figure>` : ''}</div></div></section>`;
     const inc = pts.length ? `<section class="sec"><div class="wrap"><h2>ما تشمله الخدمة</h2><ul class="sv-pts">${pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div></section>` : '';
     const aud = s.audience ? `<section class="sec tint"><div class="wrap"><h2>لمن تناسب هذي الخدمة</h2><p class="sv-aud">${esc(s.audience)}</p></div></section>` : '';
     const how = stp.length ? `<section class="sec${aud ? '' : ' tint'}"><div class="wrap"><h2>${esc(d.stepsTitle || 'كيف نعمل؟')}</h2>${proc('')}</div></section>` : '';
@@ -206,7 +206,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     body = heroPM + aboutPM + svcPM + worksPM + whyPM + stPM + testiPM + formPM + faqPM;
   }
   document.getElementById('app').innerHTML = head + body + foot;
-  if (d.assistantOn !== false && (page === 'index' || page === 'services' || page === 'service' || page === 'works' || page === 'about' || page === 'contact')) { const sc = document.createElement('script'); sc.src = 'assistant.js?v=20261129o'; sc.onload = () => window.VeoAssist && window.VeoAssist(d, wa); document.body.appendChild(sc); }
+  if (d.assistantOn !== false && (page === 'index' || page === 'services' || page === 'service' || page === 'works' || page === 'about' || page === 'contact')) { const sc = document.createElement('script'); sc.src = 'assistant.js?v=20261129p'; sc.onload = () => window.VeoAssist && window.VeoAssist(d, wa); document.body.appendChild(sc); }
   const SW = ['.gal-g', '#services .grid', '#why .grid', '.catsec .grid'];
   const mq = window.matchMedia('(max-width: 699px)'), rm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll(SW.join(',')).forEach((c) => { c.classList.add('swipe'); const dots = document.createElement('div'); dots.className = 'sw-dots'; dots.setAttribute('aria-hidden', 'true'); c.after(dots);
