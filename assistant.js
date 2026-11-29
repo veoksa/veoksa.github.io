@@ -26,9 +26,9 @@ window.VeoAssist = function (d, wa) {
   const price = (s) => s.price ? 'السعر: ' + s.price : (d.priceNote || 'السعر حسب طلبك');
   const showCats = () => { say('خدماتنا مقسمة إلى ' + cats.length + ' أقسام:\n' + cats.map((c, i) => (i + 1) + '. ' + c.title).join('\n') + '\nاختر قسماً لتشوف خدماته.', 'bot'); setChips(cats.map((c) => [c.title, () => showCat(c)])); };
   const showCat = (c) => { say(c.title + (c.text ? ': ' + c.text : '') + '\n' + (c.services || []).map((s) => '• ' + s.title).join('\n'), 'bot'); setChips((c.services || []).map((s) => [s.title, () => showSvc(s)]).concat([['كل الأقسام', showCats]])); };
-  const showSvc = (s) => { const pts = (s.points || []).map((p) => '• ' + p).join('\n'); let ci = -1, si = -1; cats.forEach((c, i) => (c.services || []).forEach((x, j) => { if (x === s) { ci = i; si = j; } }));
+  const showSvc = (s, lead) => { const pts = (s.points || []).map((p) => '• ' + p).join('\n'); let ci = -1, si = -1; cats.forEach((c, i) => (c.services || []).forEach((x, j) => { if (x === s) { ci = i; si = j; } }));
     const box2 = document.createElement('div'); if (ci >= 0 && window.veoSvcUrl) { const pg = el('a', 'as-wa as-pg', 'صفحة الخدمة كاملة'); pg.href = window.veoSvcUrl(ci, si); box2.append(pg); } box2.append(waBtn('اطلب هذه الخدمة عبر واتساب', orderMsg.replace('{service}', s.title)));
-    say(s.title + (s.text ? '\n' + s.text : '') + (pts ? '\n' + pts : '') + '\n' + price(s), 'bot', box2); setChips(base()); };
+    say((lead ? lead + '\n\n' : '') + s.title + (s.text ? '\n' + s.text : '') + (pts ? '\n' + pts : '') + '\n' + price(s), 'bot', box2); setChips(base()); };
   const showSteps = () => { const l = steps.map((s, i) => (i + 1) + '. ' + (s.title || s.text)).filter(Boolean); say(l.length ? 'خطوات العمل معنا:\n' + l.join('\n') : 'تواصل معنا وبنوضح لك الخطوات.', 'bot', waBtn('ابدأ طلبك عبر واتساب', 'السلام عليكم، أرغب بطلب خدمة')); setChips(base()); };
   const faqChip = (re) => faqs.find((f) => re.test(norm(f.q)));
   function base() {
@@ -39,10 +39,35 @@ window.VeoAssist = function (d, wa) {
   }
   function setChips(list) { chips.textContent = ''; list.forEach(([l, f]) => { const b = el('button', '', l); b.type = 'button'; b.addEventListener('click', () => { say(l, 'me'); f(); }); chips.append(b); }); }
   const score = (qt, text, boost) => { const t = new Set(toks(text)); let n = 0; qt.forEach((w) => { if (t.has(w)) n += 1; else if (w.length > 3 && [...t].some((x) => x.length > 3 && (x.startsWith(w) || w.startsWith(x)))) n += 0.6; }); return n * (boost || 1); };
+
+  const svcBy = (re) => { const out = []; cats.forEach((c) => (c.services || []).forEach((s) => { if (re.test(norm(s.title))) out.push(s); })); return out; };
+  const NOG = 'ما نقدر نضمن نتائج محددة، لكن هذا اللي نشتغل عليه:';
+  const INTENTS = [
+    [/(حساب|صفحه|قناه).*(محظور|حظر|مقيد|تقييد|معلق|موقوف|مغلق|اغلاق|هاك|اختراق|انسرق|سرق|تعطل)|محظور|مقيد|انحظر|انحظرت|حظروا|تقييد|اختراق|هاك|استعاده|ارجاع حساب|ما اقدر ادخل/, /دعم الحسابات|القيود/, 'تواجه مشكلة في حسابك؟ نساعدك بتقديم طلبات المراجعة عبر الإجراءات الرسمية للمنصات. ' + NOG],
+    [/مشاهد|متابع|تفاعل|ريتش|انتشار|وصول|لايك|مشتركين|حسابي.*(يزيد|يكبر|واقف|ضعيف|ميت)|ما يزيد|لا يزيد|ماتزيد|ما يتفاعل|حسابي ضعيف/, /تعزيز الحسابات|الحضور الرقمي/, 'لو حسابك ما يكبر أو مشاهداته ضعيفة، خدمة تعزيز الحسابات والحضور الرقمي هي الأقرب. ' + NOG],
+    [/(كتابه|كتاب|نص|اكتب|محتوي|كابشن|عبارات).*(اعلان|تسويق|منتج)|نص اعلاني|محتوي اعلاني|كابشن/, /المحتوي الاعلاني|كتابه/, 'نكتب لك المحتوى الإعلاني والتسويقي:'],
+    [/اعلان|حمله|حملات|اعلن|ممول|ترويج|ابي اسوق|تسويق منتج|اسوق/, /الحملات الاعلانيه/, 'لو تبي تعلن أو تسوّق لمنتجك، خدمة الحملات الإعلانية والتسويق الرقمي تناسبك:'],
+    [/متجر|متاجر|ابيع|اونلاين|بيع منتجات|بيع على الانترنت|سله|ابي افتح محل/, /المتاجر/, 'لو تبي تبيع أونلاين، نجهز لك متجرك الإلكتروني:'],
+    [/تطبيق|ابلكيشن|ابليكيشن|app/, /التطبيقات/, 'لو تبي تطبيق جوال، هذي خدمتنا:'],
+    [/موقع|ويب|صفحه هبوط|صفحه تعريفيه/, /المتاجر/, 'لإنشاء موقع أو متجر إلكتروني، هذي الخدمة الأقرب:'],
+    [/شعار|لوجو|هويه|تصميم|مونتاج|ريل|ريلز|فيديو|بوست|بنر|مونتير|مصمم/, /التصميم الجرافيكي|المونتاج/, 'للتصميم والمونتاج وفيديوهات الريلز:'],
+    [/صوت|تعليق|فويس|تسجيل صوتي|راوي|مقدم صوت/, /الصوتي/, 'للتعليق الصوتي:'],
+    [/ادير|اداره|ادارة حساب|مدير حسابات|سوشيال|ينشر|نشر|جدوله/, /ادارة حسابات|اداره حسابات/, 'لإدارة حساباتك على التواصل الاجتماعي:'],
+  ];
+  const showWhy = (q) => { const f = faqs.find((x) => /سعر|تكلفه|كم/.test(norm(x.q))); return f; };
   function answer(q) {
     const nq = norm(q), qt = toks(q);
     if (/^(السلام|سلام|مرحبا|اهلا|هلا|hi|hello)/.test(nq.trim()) && qt.length < 3) { say('وعليكم السلام ورحمة الله. كيف أقدر أساعدك؟', 'bot'); return setChips(base()); }
     if (/واتس|تواصل|رقم|كلم|اتصال/.test(nq) && !/خدم/.test(nq)) { say('تقدر تتواصل معنا مباشرة عبر واتساب.', 'bot', waBtn('فتح واتساب', 'السلام عليكم، عندي استفسار')); return setChips(base()); }
+
+    if (!qa.some((x) => score(qt, x.q + ' ' + (x.keywords || ''), 1) >= 1.5)) {
+      for (const [rq, rs, lead] of INTENTS) {
+        if (rq.test(nq)) { const l = svcBy(rs); if (l.length) { showSvc(l[0], lead); return; } }
+      }
+      if (/كم (يكلف|تكلف|السعر|الكلفه|تاخذ)|بكم|اسعار|سعر|تكلفه|كلفه/.test(nq)) { const f = faqChip(/تكلفه|سعر/); say(f ? f.a : (d.priceNote || 'السعر يختلف حسب نوع الخدمة وتفاصيل طلبك.'), 'bot', waBtn('اسأل عن السعر عبر واتساب', q)); return setChips(base()); }
+      if (/كم (ياخذ|تاخذ|تستغرق|مده|يوم)|متي (يجهز|يخلص|ينتهي|استلم)|مده التنفيذ|وقت التنفيذ/.test(nq)) { const f = faqChip(/مده/); say(f ? f.a : 'مدة التنفيذ تختلف حسب الخدمة، ونحددها معك بعد معرفة تفاصيل طلبك.', 'bot', waBtn('اسأل عن المدة عبر واتساب', q)); return setChips(base()); }
+      if (/كيف (ادفع|الدفع)|طريقه الدفع|طرق الدفع|ادفع/.test(nq)) { const f = faqChip(/دفع/); if (f) { say(f.a, 'bot', waBtn('اسأل فريقنا عبر واتساب', q)); return setChips(base()); } }
+    }
     const intent = [[/سعر|اسعار|كلف|بكم|ثمن|تكلفه/, /تكلفه|سعر/], [/مده|متي|كم يوم|كم ياخذ|وقت/, /مده/], [/دفع|ادفع|تحويل/, /دفع/], [/تعديل|تعديلات/, /تعديل/]];
     for (const [rq, rf] of intent) { if (rq.test(nq) && !qa.some((x) => score(qt, x.q + ' ' + (x.keywords || ''), 1) >= 1.5)) { const f = faqChip(rf); if (f) { say(f.a, 'bot', waBtn('اسأل فريقنا عبر واتساب', q)); return setChips(base()); } } }
     let best = null, bs = 0;
