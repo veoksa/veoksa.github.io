@@ -181,8 +181,20 @@
           "audience": "",
           "seoTitle": "",
           "seoDesc": "",
-          "audio": "images/voiceover-sample.mp3",
-          "audioLabel": "استمع لعينة"
+          "samples": [
+            {
+              "label": "عينة ١ (لهجة سعودية نجدية)",
+              "file": "images/voiceover-sample.mp3"
+            },
+            {
+              "label": "عينة ٢",
+              "file": "images/voiceover-sample-2.mp3"
+            },
+            {
+              "label": "عينة ٣",
+              "file": "images/voiceover-sample-3.mp3"
+            }
+          ]
         }
       ]
     },
