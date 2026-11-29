@@ -31,7 +31,7 @@ collections:
           - { name: defaultMode, label: الوضع الافتراضي (الزائر يقدر يغيّره بالزر), widget: select, default: auto, options: [{ label: حسب القالب, value: auto }, { label: نهاري (فاتح), value: light }, { label: ليلي (داكن), value: dark }] }
           - { name: showModeBtn, label: إظهار زر الوضع الليلي والنهاري في الهيدر, widget: boolean, default: true, required: false }
           - { name: logoPosition, label: مكان الشعار والاسم, widget: select, default: right, options: [{ label: يمين, value: right }, { label: وسط, value: center }, { label: يسار, value: left }] }
-          - { name: template, label: القالب (تصميم الموقع كاملاً), widget: select, default: bold, options: [{ label: '⬛🟦 عصري: أسود وأزرق، هيدر عائم وتبويبات', value: bold }, { label: '🟦⬜ كلاسيك: أزرق داكن وأبيض، شريط أخبار وبطاقات', value: classic }, { label: '⬜🟦 أنيق: أبيض وسماوي، شعار في الوسط وقوائم', value: elegant }, { label: '🟦🟪 فيو VEO: ألوان الشعار، نيلي وأزرق وبنفسجي، قصّات مائلة', value: veo }, { label: '✨ بريميوم (الافتراضي الجديد): أبيض وألوان الشعار، بطاقات ناعمة', value: premium }] }
+          - { name: template, label: القالب (تصميم الموقع كاملاً), widget: select, default: veo, options: [{ label: '🟦🟪 فيو VEO: ألوان الشعار، نيلي وأزرق وبنفسجي، قصّات مائلة (المعتمد)', value: veo }, { label: '✨ بريميوم: أبيض وألوان الشعار، بطاقات ناعمة', value: premium }] }
           - { name: useCustomColor, label: استخدم لوني الخاص بدل ألوان القالب, widget: boolean, default: false, required: false }
           - { name: customColor, label: اللون الرئيسي الخاص (يعمل مع أي قالب عند تفعيل الخيار أعلاه), widget: color, default: '#0e8f8a', required: false }
           - { name: brand, label: الاسم, widget: string }
