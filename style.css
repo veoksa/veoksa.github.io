@@ -904,3 +904,19 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 .sv-body{max-width:66ch;margin-inline:auto}.sv-body p{line-height:2;color:var(--mut);margin:0 0 14px;font-size:16px}.sv-body p:last-child{color:var(--c1);font-weight:700}
 .sv-audio{max-width:560px;margin:0 auto;text-align:center}.sv-audio h2{margin:0 0 14px}.sv-audio audio{width:100%;height:48px;border-radius:999px}
 .sv-au{margin:0 0 16px;text-align:start}.sv-au b{display:block;margin:0 0 8px;color:var(--c1);font-size:15px}
+.sv-audio{max-width:640px}
+.au-card{display:flex;align-items:center;gap:16px;background:var(--card,#fff);border:1px solid var(--line,#d6e1f2);border-radius:20px;padding:16px 18px;margin:0 0 14px;box-shadow:0 8px 24px rgba(20,40,110,.08);text-align:start}
+.au-play{flex:none;width:56px;height:56px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#1f5bff,#7a3cf0);box-shadow:0 8px 18px rgba(31,91,255,.3);transition:transform .15s}
+.au-play:active{transform:scale(.94)}.au-play .ipa{display:none}.au-card.playing .au-play .ip{display:none}.au-card.playing .au-play .ipa{display:block}
+.au-mid{flex:1;min-width:0}.au-t{display:block;font-size:16px;font-weight:700;color:var(--c1);margin-bottom:8px}
+.au-wave{display:flex;align-items:center;gap:3px;height:34px;direction:ltr}
+.au-wave i{flex:1;min-width:2px;border-radius:3px;background:var(--line,#cfd9f0);transition:background .2s}
+.au-wave i.on{background:linear-gradient(180deg,#1f5bff,#7a3cf0)}
+.au-card.playing .au-wave i.on{opacity:1}
+.au-bar{position:relative;height:6px;border-radius:99px;background:var(--line,#d6e1f2);margin:10px 0 6px;cursor:pointer;direction:rtl;overflow:hidden}
+.au-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7a3cf0,#1f5bff)}
+.au-time{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+[data-theme=dark] .au-card{background:#121a33;border-color:#243055;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+[data-theme=dark] .au-t{color:#e8eeff}[data-theme=dark] .au-wave i{background:#2a3763}
+@media(max-width:420px){.au-card{padding:14px;gap:12px}.au-play{width:50px;height:50px}}
+@media(prefers-reduced-motion:reduce){.au-play,.au-wave i{transition:none}}
