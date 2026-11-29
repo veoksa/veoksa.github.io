@@ -893,3 +893,12 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
   .cats-h+.sw-dots,.catlist+.sw-dots{display:none!important}
 }
 .about-pm{display:block!important;grid-template-columns:1fr!important}.about-pm .about-tx{max-width:760px;margin-inline:auto}
+/* home category card: icon beside title (same row) instead of stacked above */
+.catcard.pmc{display:grid!important;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;align-items:center}
+.catcard.pmc>.ico-b{grid-column:1;grid-row:1/3;margin:0;width:52px;height:52px;align-self:start}
+.catcard.pmc>h3{grid-column:2;grid-row:1;margin:0;align-self:end}
+.catcard.pmc>p{grid-column:2;grid-row:2;margin:0;align-self:start}
+.catcard.pmc>ul,.catcard.pmc>.more,.catcard.pmc>a.more{grid-column:1/-1}
+.catcard.pmc>ul{margin-top:14px}
+.catcard.pmc>h3{line-height:1.4}.catcard.pmc>p{line-height:1.6;font-size:14px}
+.sv-body{max-width:66ch;margin-inline:auto}.sv-body p{line-height:2;color:var(--mut);margin:0 0 14px;font-size:16px}.sv-body p:last-child{color:var(--c1);font-weight:700}
