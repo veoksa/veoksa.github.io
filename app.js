@@ -156,11 +156,12 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     const head = `<section class="sec tint sv-hero"><div class="wrap"><nav class="sv-bc" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><i>‹</i><a href="services.html">خدماتنا</a><i>‹</i><a href="services.html#cat-${ci + 1}">${esc(c.title)}</a></nav><div class="sv-hg${s.image ? ' has-img' : ''}"><div class="sv-tx"><span class="chip">${esc(c.title)}</span><h1>${esc(s.title)}</h1>${intro ? `<p class="lead">${esc(intro)}</p>` : ''}${priceHtml(s)}<div class="sv-cta">${orderBtn(s.title)}<a class="btn ghost sm" href="services.html#cat-${ci + 1}">كل خدمات القسم</a></div></div>${s.image ? `<figure class="sv-img"><img src="${esc(s.image)}" alt="${esc(s.imageAlt || s.title)}" decoding="async"></figure>` : ''}</div></div></section>`;
     const inc = pts.length ? `<section class="sec"><div class="wrap"><h2>ما تشمله الخدمة</h2><ul class="sv-pts">${pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div></section>` : '';
     const bodyS = s.body ? `<section class="sec"><div class="wrap"><h2>عن الخدمة</h2><div class="sv-body">${String(s.body).split(/\n\s*\n/).filter((p) => p.trim()).map((p) => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('')}</div></div></section>` : '';
+    const audS = s.audio ? `<section class="sec"><div class="wrap"><div class="sv-audio"><h2>${esc(s.audioLabel || 'استمع لعينة')}</h2><audio controls preload="metadata" src="${esc(s.audio)}">متصفحك لا يدعم تشغيل الصوت.</audio></div></div></section>` : '';
     const aud = s.audience ? `<section class="sec tint"><div class="wrap"><h2>لمن تناسب هذي الخدمة</h2><p class="sv-aud">${esc(s.audience)}</p></div></section>` : '';
     const how = stp.length ? `<section class="sec${aud ? '' : ' tint'}"><div class="wrap"><h2>${esc(d.stepsTitle || 'كيف نعمل؟')}</h2>${proc('')}</div></section>` : '';
     const relh = rel.length ? `<section class="sec"><div class="wrap"><h2>خدمات ذات صلة</h2><div class="sv-rel">${rel.map(([a, b, x]) => `<a class="card sv-rc" href="${svcUrl(a, b)}"><h3>${esc(x.title)}</h3><span class="sv-more">تفاصيل الخدمة ←</span></a>`).join('')}</div></div></section>` : '';
     const end = `<section class="sec tint"><div class="wrap" style="text-align:center"><h2>${esc(d.ctaTitle || d.closingTitle || 'جاهز تبدأ؟')}</h2><p class="sub">${esc(d.ctaText || d.closingText || '')}</p><p>${orderBtn(s.title)}</p></div></section>`;
-    return head + bodyS + (bodyS ? inc.replace('<section class="sec">', '<section class="sec tint">') : inc) + aud + how + relh + end;
+    return head + audS + bodyS + (bodyS ? inc.replace('<section class="sec">', '<section class="sec tint">') : inc) + aud + how + relh + end;
   };
   let body = '';
   if (page === 'index') {
@@ -210,7 +211,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
     body = heroPM + svcPM + stPM + worksPM + testiPM + aboutPM + whyPM + formPM + faqPM;
   }
   document.getElementById('app').innerHTML = head + body + foot;
-  if (d.assistantOn !== false && (page === 'index' || page === 'services' || page === 'service' || page === 'works' || page === 'about' || page === 'contact')) { const sc = document.createElement('script'); sc.src = 'assistant.js?v=20261129z5'; sc.onload = () => window.VeoAssist && window.VeoAssist(d, wa); document.body.appendChild(sc); }
+  if (d.assistantOn !== false && (page === 'index' || page === 'services' || page === 'service' || page === 'works' || page === 'about' || page === 'contact')) { const sc = document.createElement('script'); sc.src = 'assistant.js?v=20261129z6'; sc.onload = () => window.VeoAssist && window.VeoAssist(d, wa); document.body.appendChild(sc); }
   const SW = ['.gal-g', '#services .grid', '#why .grid', '.catsec .grid'];
   const mq = window.matchMedia('(max-width: 699px)'), rm = window.matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll(SW.join(',')).forEach((c) => { c.classList.add('swipe'); const dots = document.createElement('div'); dots.className = 'sw-dots'; dots.setAttribute('aria-hidden', 'true'); c.after(dots);

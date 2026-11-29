@@ -902,3 +902,4 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 .catcard.pmc>ul{margin-top:14px}
 .catcard.pmc>h3{line-height:1.4}.catcard.pmc>p{line-height:1.6;font-size:14px}
 .sv-body{max-width:66ch;margin-inline:auto}.sv-body p{line-height:2;color:var(--mut);margin:0 0 14px;font-size:16px}.sv-body p:last-child{color:var(--c1);font-weight:700}
+.sv-audio{max-width:560px;margin:0 auto;text-align:center}.sv-audio h2{margin:0 0 14px}.sv-audio audio{width:100%;height:48px;border-radius:999px}
