@@ -56,6 +56,8 @@ collections:
                   - { name: text, label: وصف الخدمة (اختياري), widget: text, required: false }
                   - { name: points, label: نقاط الخدمة (كل نقطة سطر), widget: list, field: { name: item, label: النقطة, widget: string }, required: false }
                   - { name: price, label: 'السعر (مثال: ٢٠٠ ريال. اتركه فارغاً لإظهار السعر حسب الطلب)', widget: string, required: false }
+                  - { name: image, label: صورة الخدمة (اختياري، تظهر في صفحة الخدمة. ارفع صورة حقيقية أنت تملك حقوقها), widget: image, required: false }
+                  - { name: imageAlt, label: وصف الصورة (اختياري، لمحركات البحث وضعاف البصر), widget: string, required: false }
                   - { name: intro, label: مقدمة صفحة الخدمة (اختياري، تظهر أعلى صفحة الخدمة. اكتب معلومات حقيقية فقط), widget: text, required: false }
                   - { name: audience, label: لمن تناسب هذي الخدمة (اختياري، يظهر القسم فقط لو كتبته), widget: text, required: false }
                   - { name: seoTitle, label: عنوان صفحة الخدمة لمحركات البحث (اختياري), widget: string, required: false }
