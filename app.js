@@ -1,3 +1,4 @@
+(function(){var s=document.createElement('script');s.src='pwa.js?v=1';s.defer=true;document.head.appendChild(s);})();
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const NAV = [['index.html','الرئيسية','index'],['services.html','خدماتنا','services'],['works.html','أعمالنا','works'],['about.html','من نحن','about'],['contact.html','تواصل','contact']];
 const page = document.body.dataset.page;
