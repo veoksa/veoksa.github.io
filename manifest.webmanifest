@@ -1,0 +1,18 @@
+{
+  "name": "VEO | فيو - حلول رقمية",
+  "short_name": "VEO فيو",
+  "description": "فيو للحلول الرقمية: متاجر إلكترونية وتطبيقات، تسويق وإدارة حسابات، تصميم ومونتاج وتعليق صوتي.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "./",
+  "start_url": "./index.html?from=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#0a1f44",
+  "background_color": "#ffffff",
+  "categories": ["business"],
+  "icons": [
+    { "src": "images/favicon.png", "sizes": "256x256", "type": "image/png", "purpose": "any" }
+  ]
+}
