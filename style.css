@@ -955,7 +955,7 @@ html[data-theme=light]{color-scheme:light}html[data-theme=dark]{color-scheme:dar
 .pk{display:flex;flex-direction:column;gap:12px;text-align:right}
 .pk h3{margin:0}
 .pk-price b{font-size:28px;color:var(--c2,var(--accent))}.pk-price small{display:block;color:var(--mut);font-size:13px}
-.pk-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1}
+.pk-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;flex:1;align-content:start}
 .pk-l li{padding-right:22px;position:relative}.pk-l li:before{content:"✓";position:absolute;right:0;color:var(--c2,var(--accent));font-weight:700}
 .pk-gift{margin:0;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 10%,transparent);font-size:14px}
 .pk-note{text-align:center;color:var(--mut);font-size:14px;margin-top:18px}
