@@ -86,7 +86,7 @@ fetch('data/site.json?v=' + Date.now()).then((r) => r.json()).then((d) => {
   const tg = String(d.contactTelegram || '').replace('@','');
   const PM = (document.documentElement.dataset.tpl === 'premium');
   const pgN = page === 'service' ? 'services' : page;
-  const SLUGS = { '1-1': 'online-stores', '1-2': 'app-development', '2-1': 'social-media-management', '2-2': 'ad-campaigns', '2-3': 'account-growth', '3-1': 'ad-copywriting', '3-2': 'design-and-montage', '3-3': 'voiceover', '4-1': 'account-support' };
+  const SLUGS = { '1-1': 'design-and-montage', '1-2': 'ad-campaigns', '1-3': 'social-media-management', '1-4': 'ad-copywriting', '1-5': 'voiceover' };
   const svcUrl = (ci, si) => (SLUGS[`${ci + 1}-${si + 1}`] ? `service-${SLUGS[`${ci + 1}-${si + 1}`]}.html` : `service.html?c=${ci + 1}&s=${si + 1}`);
   window.veoSvcUrl = svcUrl;
   const lp = ['right','center','left'].includes(d.logoPosition) ? d.logoPosition : 'right';
